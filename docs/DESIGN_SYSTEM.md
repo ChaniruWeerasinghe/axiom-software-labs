@@ -1,0 +1,41 @@
+# Design System & Engineering Standards
+
+All pages and sections for Axiom Software Labs must match the editorial luxury aesthetic defined in `docs/assets/theme-reference.jpg`.
+
+## 1. Visual Theme (Light Mode Only)
+
+- **Mode:** Light theme only. Do not add dark-mode toggles or `prefers-color-scheme: dark` overrides.
+- **Primary Surface Background:** Pure crisp white (`#FFFFFF`).
+- **Secondary / Elevated Card Surface:** Crisp white (`#FFFFFF`) with subtle border (`#E6E8F0`) and soft shadow (`0 20px 50px -12px rgba(24, 28, 50, 0.16)`).
+- **No Grey Backgrounds:** Do not use grey fills (`bg-zinc-*`, `bg-gray-*`, `bg-slate-*`) for cards, overlays, or light-mode section backgrounds. Use crisp white (`#FFFFFF`), subtle indigo-tinted hover states (`#F4F6FF`), or clean structural hairlines (`#ECEEF4`).
+- **Primary Typography Color:** Very dark charcoal (`#1E202B`) for headings and primary text, muted slate-indigo (`#4A4E63` / `#5A5E73`) for supporting copy. Never use pure `#000000`.
+- **Primary Brand Accent:** Cobalt indigo (`#5266EB`), hover (`#4357D8`), soft badge surface (`#EEF1FE` with `#4357D8` text).
+- **Hero / Photo Overlay Typography:** Crisp white (`#FFFFFF` and `rgba(255,255,255,0.9)`) over a controlled atmospheric gradient scrim so contrast stays high across all screen sizes.
+
+## 2. Typography
+
+- **Primary Sans:** `Inter` (`--font-inter`) with OpenType stylistic features `cv02`, `cv03`, `cv04`, `cv11`.
+- **Monospace:** `JetBrains Mono` (`--font-jetbrains-mono`) for technical metrics or code badges.
+- **Headlines:** Tight negative letter-spacing (`-0.025em` to `-0.03em`), clean regular-to-medium weights (`400`–`500`) for a calm, high-trust editorial feel rather than heavy bold blocks.
+
+## 3. UI Component Standards
+
+- **Custom Dropdowns Only:** Never use native HTML `<select>` elements or browser-default dropdowns. Build custom React dropdowns styled after `src/components/ui/NavDropdown.tsx` with keyboard support (`Escape` to close), outside-click handling, and `#FFFFFF` floating cards.
+- **System-Generated Toast Notifications:** Never use `window.alert()`, `confirm()`, or browser-native popups. Use `useToast()` from `src/components/ui/Toast.tsx`. Only one toast renders at a time; combine related feedback into a single notification when needed.
+- **Full Responsiveness:** Every section must adapt cleanly across mobile (`375px+`), tablet (`768px+`), and desktop (`1280px+`) viewports without horizontal overflow.
+
+## 4. Form & Validation Rules
+
+All forms must include real-time validation warnings (during or after typing) and safe exception handling via `src/lib/validation.ts`:
+
+- **Names:** Must not contain numeric digits.
+- **Email:** Must match standard email formatting (`validateEmail` in `src/lib/validation.ts`).
+- **Phone Numbers:** Must validate Sri Lankan formats (10 digits starting with `0`, 9 digits without leading `0`, or `+94` prefix) as well as standard international phone numbers.
+- **Error Handling:** Wrap interactive handlers, storage access, and submission logic in `try/catch` blocks so UI failures degrade gracefully with clear toast messages.
+
+## 5. Next.js 16 & SEO Conventions
+
+- Use Next.js `Metadata` API (`src/app/layout.tsx`) for Open Graph, canonical titles, and descriptions.
+- Keep Server Components as the default; add `"use client"` only to interactive leaf components.
+- Configure any custom `next/image` `quality` values in `next.config.ts` (`images.qualities`).
+- Prefer semantic HTML landmarks (`<header>`, `<nav>`, `<main>`, `<section>`, `<footer>`) and clean heading hierarchy (single `<h1>` on the landing page).

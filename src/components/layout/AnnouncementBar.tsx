@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { SITE_CONFIG } from "@/config/site";
 import { useToast } from "@/components/ui/Toast";
 
 /**
@@ -30,7 +31,7 @@ export function AnnouncementBar() {
     <div className="w-full border-b border-[#ECEEF4] bg-white px-4 py-2.5">
       <div className="mx-auto flex max-w-7xl items-center justify-center">
         <a
-          href="#services"
+          href={SITE_CONFIG.announcement.href}
           onClick={handleAnnouncementClick}
           className="group inline-flex items-center gap-2 text-center text-[12.5px] font-normal tracking-[-0.01em] text-[#1E202B] transition-colors hover:text-[#5266EB] sm:text-[13px]"
         >
@@ -50,8 +51,8 @@ export function AnnouncementBar() {
             />
           </svg>
           <span>
-            <span className="font-medium">Axiom Starter Packages</span> — fast,
-            mobile-first websites crafted for Sri Lankan local businesses
+            <span className="font-medium">{SITE_CONFIG.announcement.highlight}</span>{" "}
+            — {SITE_CONFIG.announcement.text}
           </span>
           <span
             aria-hidden="true"

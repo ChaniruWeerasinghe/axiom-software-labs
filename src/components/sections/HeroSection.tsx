@@ -4,6 +4,7 @@ import Image from "next/image";
 import React, { useState } from "react";
 import { Navbar } from "@/components/layout/Navbar";
 import { useToast } from "@/components/ui/Toast";
+import { SITE_CONFIG } from "@/config/site";
 import { validateEmail } from "@/lib/validation";
 
 /**
@@ -134,12 +135,11 @@ export function HeroSection() {
       {/* Centered Editorial Headline & CTA Cluster */}
       <div className="relative z-20 mx-auto flex w-full max-w-4xl flex-1 flex-col items-center px-5 pt-10 text-center sm:px-8 sm:pt-14 md:pt-16">
         <h1 className="max-w-3xl text-[2.45rem] font-normal leading-[1.08] tracking-[-0.03em] text-white drop-shadow-[0_2px_18px_rgba(16,20,32,0.28)] sm:text-[3.5rem] md:text-[4.15rem]">
-          Radically modern websites
+          {SITE_CONFIG.hero.headline}
         </h1>
 
         <p className="mt-4 max-w-[540px] text-[15.5px] font-normal leading-[1.5] tracking-[-0.005em] text-white/90 drop-shadow-[0_1px_10px_rgba(16,20,32,0.28)] sm:text-[18px]">
-          Launch in days with fast, mobile-first craft built for local
-          businesses ready to earn instant trust online.
+          {SITE_CONFIG.hero.subheadline}
         </p>
 
         {/* Inline Email Capture Pill + Secondary Demo Pill */}
@@ -177,7 +177,7 @@ export function HeroSection() {
               disabled={isSubmitting}
               className="shrink-0 cursor-pointer rounded-full bg-[#5266EB] px-5 py-2.5 text-[14px] font-medium text-white shadow-[0_4px_14px_rgba(82,102,235,0.45)] transition-all hover:bg-[#4357D8] disabled:cursor-not-allowed disabled:opacity-70"
             >
-              {isSubmitting ? "Sending..." : "Start a project"}
+              {isSubmitting ? "Sending..." : SITE_CONFIG.hero.primaryCta}
             </button>
           </form>
 
@@ -186,7 +186,7 @@ export function HeroSection() {
             onClick={handleViewDemo}
             className="w-full shrink-0 cursor-pointer rounded-full border border-white/30 bg-white/20 px-6 py-3.5 text-[14px] font-medium text-white backdrop-blur-md transition-all hover:bg-white/30 sm:w-auto"
           >
-            Launch demo
+            {SITE_CONFIG.hero.secondaryCta}
           </button>
         </div>
 
@@ -205,9 +205,7 @@ export function HeroSection() {
       {/* Bottom Translucent Trust Pill */}
       <div className="relative z-20 mx-auto w-full max-w-3xl px-5 pb-6 pt-16 sm:pb-7">
         <div className="mx-auto w-fit rounded-xl border border-white/12 bg-[#161822]/75 px-5 py-2.5 text-center text-[11.5px] leading-relaxed text-white/85 backdrop-blur-md sm:text-[12px]">
-          Axiom Software Labs is an independent software &amp; web collective.
-          Built for speed, mobile UX, and flexible starter pricing for local
-          businesses.
+          {SITE_CONFIG.hero.trustNote}
         </div>
       </div>
     </section>
