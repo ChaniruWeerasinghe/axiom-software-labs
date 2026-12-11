@@ -35,8 +35,14 @@ export function BeforeAfterSection() {
     }
   }, []);
 
+  const GLIDE_AMPLITUDE = 28;
+  const GLIDE_CYCLE_SECONDS = 10.5;
+
   const syncPhaseFromPercent = useCallback((percent: number) => {
-    const normalized = Math.max(-1, Math.min(1, (percent - 50) / 30));
+    const normalized = Math.max(
+      -1,
+      Math.min(1, (percent - 50) / GLIDE_AMPLITUDE)
+    );
     phaseRef.current = Math.asin(normalized);
   }, []);
 
@@ -51,9 +57,9 @@ export function BeforeAfterSection() {
       lastTime = now;
 
       if (now >= manualPauseUntilRef.current) {
-        // Gentle ~5.2s full cycle oscillating smoothly between 18% and 82%
-        phaseRef.current += dt * ((Math.PI * 2) / 5.2);
-        const nextPercent = 50 + 32 * Math.sin(phaseRef.current);
+        // Calm ~10.5s full cycle oscillating smoothly between 22% and 78%
+        phaseRef.current += dt * ((Math.PI * 2) / GLIDE_CYCLE_SECONDS);
+        const nextPercent = 50 + GLIDE_AMPLITUDE * Math.sin(phaseRef.current);
         applySplitToDom(nextPercent);
       }
 
