@@ -1,20 +1,26 @@
 "use client";
 
 import React from "react";
-import { SITE_CONFIG } from "@/config/site";
+import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
 import { useToast } from "@/components/ui/Toast";
+import { SITE_CONFIG } from "@/config/site";
 
 /**
  * Top white announcement strip matching the clean editorial header style.
  */
 export function AnnouncementBar() {
   const { showToast } = useToast();
+  const { scrollToTarget } = useSmoothScroll();
 
   const handleAnnouncementClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     try {
-      const target = document.querySelector("#services");
-      if (!target) {
-        e.preventDefault();
+      e.preventDefault();
+      const target = document.querySelector<HTMLElement>(
+        SITE_CONFIG.announcement.href
+      );
+      if (target) {
+        scrollToTarget(target, { offset: -72 });
+      } else {
         showToast({
           title: "Starter packages coming next",
           message:

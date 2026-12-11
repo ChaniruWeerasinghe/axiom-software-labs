@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
 import { NavDropdown } from "@/components/ui/NavDropdown";
 import { useToast } from "@/components/ui/Toast";
 import { NAV_GROUPS, SITE_CONFIG } from "@/config/site";
@@ -64,6 +65,7 @@ export function Navbar({ variant = "hero" }: NavbarProps) {
   const desktopNavRef = useRef<HTMLDivElement>(null);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const { showToast } = useToast();
+  const { scrollToTarget } = useSmoothScroll();
 
   const clearCloseTimer = useCallback(() => {
     if (closeTimerRef.current) {
@@ -172,9 +174,11 @@ export function Navbar({ variant = "hero" }: NavbarProps) {
   ) => {
     try {
       if (href.startsWith("#")) {
-        const target = document.querySelector(href);
-        if (!target) {
-          e.preventDefault();
+        e.preventDefault();
+        const target = document.querySelector<HTMLElement>(href);
+        if (target) {
+          scrollToTarget(target, { offset: -72 });
+        } else {
           showToast({
             title: `${label} section queued`,
             message:
@@ -200,10 +204,10 @@ export function Navbar({ variant = "hero" }: NavbarProps) {
         "hero-email-input"
       ) as HTMLInputElement | null;
       if (variant === "sticky" && emailWrap) {
-        emailWrap.scrollIntoView({ behavior: "smooth", block: "center" });
-        setTimeout(() => {
-          emailInput?.focus({ preventScroll: true });
-        }, 350);
+        scrollToTarget(emailWrap, {
+          offset: -220,
+          onComplete: () => emailInput?.focus({ preventScroll: true }),
+        });
       } else {
         emailInput?.focus();
       }
@@ -275,8 +279,10 @@ export function Navbar({ variant = "hero" }: NavbarProps) {
               onClose={closeDropdown}
               onScheduleClose={scheduleCloseDropdown}
               onSelectItem={(item) => {
-                const target = document.querySelector(item.href);
-                if (!target) {
+                const target = document.querySelector<HTMLElement>(item.href);
+                if (target) {
+                  scrollToTarget(target, { offset: -72 });
+                } else {
                   showToast({
                     title: `${item.label} selected`,
                     message:

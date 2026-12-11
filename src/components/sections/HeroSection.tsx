@@ -1,21 +1,47 @@
 "use client";
 
 import Image from "next/image";
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
+import { useLenis } from "lenis/react";
 import { Navbar } from "@/components/layout/Navbar";
+import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
 import { useToast } from "@/components/ui/Toast";
 import { SITE_CONFIG } from "@/config/site";
 import { validateEmail } from "@/lib/validation";
 
 /**
- * Full-bleed atmospheric Hero section modeled on the Mercury reference aesthetic.
+ * Full-bleed atmospheric Hero section modeled on the Mercury reference aesthetic,
+ * enhanced with GPU-composited Lenis parallax and staggered entrance choreography.
  */
 export function HeroSection() {
   const [email, setEmail] = useState("");
   const [emailError, setEmailError] = useState<string | null>(null);
   const [hasInteracted, setHasInteracted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const bgLayerRef = useRef<HTMLDivElement>(null);
+  const contentLayerRef = useRef<HTMLDivElement>(null);
+
   const { showToast } = useToast();
+  const { scrollToTarget } = useSmoothScroll();
+
+  useLenis(({ scroll }) => {
+    try {
+      const clampedScroll = Math.max(0, Math.min(scroll, 900));
+      if (bgLayerRef.current) {
+        const yOffset = clampedScroll * 0.14;
+        bgLayerRef.current.style.transform = `translate3d(0, ${yOffset}px, 0) scale(1.04)`;
+      }
+      if (contentLayerRef.current) {
+        const contentOffset = clampedScroll * -0.06;
+        const nextOpacity = Math.max(0.2, 1 - clampedScroll / 540);
+        contentLayerRef.current.style.transform = `translate3d(0, ${contentOffset}px, 0)`;
+        contentLayerRef.current.style.opacity = `${nextOpacity}`;
+      }
+    } catch {
+      // Safe fallback
+    }
+  });
 
   const handleEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     try {
@@ -67,7 +93,6 @@ export function HeroSection() {
       setIsSubmitting(true);
       setEmailError(null);
 
-      // Simulate clean client-side handoff until contact API/section is connected
       setTimeout(() => {
         setIsSubmitting(false);
         showToast({
@@ -90,9 +115,9 @@ export function HeroSection() {
 
   const handleViewDemo = () => {
     try {
-      const workSection = document.querySelector("#work");
+      const workSection = document.querySelector<HTMLElement>("#work");
       if (workSection) {
-        workSection.scrollIntoView({ behavior: "smooth" });
+        scrollToTarget(workSection, { offset: -72 });
         return;
       }
       showToast({
@@ -112,8 +137,12 @@ export function HeroSection() {
       aria-label="Hero"
       className="relative flex min-h-[calc(100vh-44px)] w-full flex-col justify-between overflow-hidden bg-[#1D2330]"
     >
-      {/* Background Editorial Photography */}
-      <div className="pointer-events-none absolute inset-0 z-0">
+      {/* Background Editorial Photography with GPU Parallax */}
+      <div
+        ref={bgLayerRef}
+        className="pointer-events-none absolute inset-0 z-0 will-change-transform"
+        style={{ transform: "translate3d(0, 0, 0) scale(1.04)" }}
+      >
         <Image
           src="/images/hero-landscape.jpg"
           alt="Minimalist oak studio desk overlooking a misty evergreen mountain valley at twilight"
@@ -123,7 +152,6 @@ export function HeroSection() {
           sizes="100vw"
           className="object-cover object-center"
         />
-        {/* Subtle atmospheric contrast scrim preserving natural sky and mountain tones */}
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-b from-[#1A2030]/45 via-[#222838]/20 to-[#141720]/35"
@@ -134,19 +162,26 @@ export function HeroSection() {
       <Navbar variant="hero" />
 
       {/* Centered Editorial Headline & CTA Cluster */}
-      <div className="relative z-20 mx-auto flex w-full max-w-4xl flex-1 flex-col items-center px-5 pt-10 text-center sm:px-8 sm:pt-14 md:pt-16">
-        <h1 className="max-w-3xl text-[2.45rem] font-normal leading-[1.08] tracking-[-0.03em] text-white drop-shadow-[0_2px_18px_rgba(16,20,32,0.28)] sm:text-[3.5rem] md:text-[4.15rem]">
+      <div
+        ref={contentLayerRef}
+        className="relative z-20 mx-auto flex w-full max-w-4xl flex-1 flex-col items-center px-5 pt-10 text-center will-change-transform sm:px-8 sm:pt-14 md:pt-16"
+      >
+        <h1 className="animate-axiom-headline max-w-3xl text-[2.45rem] font-normal leading-[1.08] tracking-[-0.03em] text-white drop-shadow-[0_2px_18px_rgba(16,20,32,0.28)] sm:text-[3.5rem] md:text-[4.15rem]">
           {SITE_CONFIG.hero.headline}
         </h1>
 
-        <p className="mt-4 max-w-[540px] text-[15.5px] font-normal leading-[1.5] tracking-[-0.005em] text-white/90 drop-shadow-[0_1px_10px_rgba(16,20,32,0.28)] sm:text-[18px]">
+        <p
+          className="animate-axiom-rise mt-4 max-w-[540px] text-[15.5px] font-normal leading-[1.5] tracking-[-0.005em] text-white/90 drop-shadow-[0_1px_10px_rgba(16,20,32,0.28)] sm:text-[18px]"
+          style={{ animationDelay: "80ms" }}
+        >
           {SITE_CONFIG.hero.subheadline}
         </p>
 
         {/* Inline Email Capture Pill + Secondary Demo Pill */}
         <div
           id="hero-email"
-          className="mt-8 flex w-full max-w-[580px] flex-col items-center justify-center gap-3 sm:flex-row"
+          className="animate-axiom-rise mt-8 flex w-full max-w-[580px] flex-col items-center justify-center gap-3 sm:flex-row"
+          style={{ animationDelay: "160ms" }}
         >
           <form
             onSubmit={handleSubmit}
@@ -204,7 +239,10 @@ export function HeroSection() {
       </div>
 
       {/* Bottom Translucent Trust Pill */}
-      <div className="relative z-20 mx-auto w-full max-w-3xl px-5 pb-6 pt-16 sm:pb-7">
+      <div
+        className="animate-axiom-rise relative z-20 mx-auto w-full max-w-3xl px-5 pb-6 pt-16 sm:pb-7"
+        style={{ animationDelay: "240ms" }}
+      >
         <div className="mx-auto w-fit rounded-xl border border-white/12 bg-[#161822]/75 px-5 py-2.5 text-center text-[11.5px] leading-relaxed text-white/85 backdrop-blur-md sm:text-[12px]">
           {SITE_CONFIG.hero.trustNote}
         </div>

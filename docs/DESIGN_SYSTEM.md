@@ -39,3 +39,10 @@ All forms must include real-time validation warnings (during or after typing) an
 - Keep Server Components as the default; add `"use client"` only to interactive leaf components.
 - Configure any custom `next/image` `quality` values in `next.config.ts` (`images.qualities`).
 - Prefer semantic HTML landmarks (`<header>`, `<nav>`, `<main>`, `<section>`, `<footer>`) and clean heading hierarchy (single `<h1>` on the landing page).
+
+## 6. Motion, Scroll & Loading Standards
+
+- **Lenis Smooth Scrolling:** Global smooth scrolling is managed by `SmoothScrollProvider` (`src/components/providers/SmoothScrollProvider.tsx`). Do not add `scroll-behavior: smooth;` in CSS; use `useSmoothScroll().scrollToTarget(...)` for programmatic anchor scrolling.
+- **Hidden Browser Scrollbar:** Default scrollbars are hidden cleanly in `globals.css`; spatial feedback is provided via the fixed `2px` cobalt scroll-progress hairline at the top of the viewport.
+- **Section Alignment Transitions:** Wrap section headers and card grids in `<Reveal>` (`src/components/ui/Reveal.tsx`) with subtle directional alignment (`up`, `left`, `right`) and staggered `delayMs` values.
+- **Loading States:** Route-level loading uses `src/app/loading.tsx` with the `.animate-axiom-shimmer` `#F4F6FF` / `#E5Eafe` gradient (never grey). Keep initial hero `<h1>` visible without blocking overlays to protect LCP and SEO.

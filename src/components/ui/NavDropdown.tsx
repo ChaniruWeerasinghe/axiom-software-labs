@@ -97,14 +97,11 @@ export function NavDropdown({
                   role="menuitem"
                   onClick={(e) => {
                     onClose();
+                    if (item.href.startsWith("#")) {
+                      e.preventDefault();
+                    }
                     if (onSelectItem) {
                       onSelectItem(item);
-                    }
-                    if (item.href.startsWith("#")) {
-                      const target = document.querySelector(item.href);
-                      if (!target) {
-                        e.preventDefault();
-                      }
                     }
                   }}
                   className="group rounded-xl px-3.5 py-2.5 transition-colors hover:bg-[#F4F6FF]"
