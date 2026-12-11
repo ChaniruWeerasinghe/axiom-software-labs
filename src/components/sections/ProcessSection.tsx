@@ -4,7 +4,7 @@ import Image from "next/image";
 import React, { useState } from "react";
 import { Reveal } from "@/components/ui/Reveal";
 
-interface PillarRow {
+interface ProcessStep {
   id: string;
   title: string;
   summary: string;
@@ -14,87 +14,86 @@ interface PillarRow {
   cardDetail: string;
 }
 
-const PILLARS: PillarRow[] = [
+const PROCESS_STEPS: ProcessStep[] = [
   {
-    id: "maps",
-    title: "Businesses with no website yet",
+    id: "audit",
+    title: "Google Maps & Speed Audit",
     summary:
-      "Turn passive Google Maps views into high-trust storefronts with menus, hours, and instant booking links.",
-    metric: "Launch in 5–7 days",
-    cardEyebrow: "GOOGLE MAPS → WEB STOREFRONT",
-    cardHeadline: "Verified digital presence",
-    cardDetail: "Direct menu, directions, and WhatsApp/email inquiries on one crisp page.",
+      "We review your Google Business listing, mobile readability, and domain health upfront so every improvement is grounded in real customer behavior.",
+    metric: "24-hour review",
+    cardEyebrow: "01 · DISCOVERY & AUDIT",
+    cardHeadline: "Pinpoint every lost click",
+    cardDetail:
+      "Clear breakdown of mobile friction, load speed, and local search visibility before any build starts.",
   },
   {
-    id: "mobile",
-    title: "Outdated or non-mobile websites",
+    id: "preview",
+    title: "Interactive Preview First",
     summary:
-      "Replace desktop-era layouts and heavy PDF menus with calm typography engineered for mobile speed.",
-    metric: "99+ Mobile Lighthouse",
-    cardEyebrow: "MOBILE-FIRST REDESIGN",
-    cardHeadline: "Zero pinch-to-zoom friction",
-    cardDetail: "Fluid typography and thumb-friendly actions tuned for diners on the go.",
+      "Review a live, clickable concept tailored to your actual brand, menu, and location before committing to full launch.",
+    metric: "See it live first",
+    cardEyebrow: "02 · CONCEPT PREVIEW",
+    cardHeadline: "Confidence before commitment",
+    cardDetail:
+      "Inspect real typography, mobile navigation, and photography direction on your own phone.",
   },
   {
-    id: "recovery",
-    title: "Broken, slow, or offline domains",
+    id: "engineering",
+    title: "Engineered for SEO & Speed",
     summary:
-      "Fix expired SSL warnings and unreliable hosting by migrating to zero-maintenance global edge delivery.",
-    metric: "99.99% Edge Uptime",
-    cardEyebrow: "DOMAIN & EDGE RECOVERY",
-    cardHeadline: "HTTPS locked & sub-second",
-    cardDetail: "Automatic TLS renewal and instant CDN caching with zero server upkeep.",
+      "Every site is built on Next.js static-edge architecture with clean semantic HTML, Open Graph metadata, and sub-second page delivery.",
+    metric: "99+ Lighthouse",
+    cardEyebrow: "03 · PERFORMANCE & SEO",
+    cardHeadline: "Fast on every connection",
+    cardDetail:
+      "Zero bloated templates—tuned for local Google rankings and instant mobile browsing.",
   },
   {
-    id: "custom",
-    title: "Custom software & workflows",
+    id: "collective",
+    title: "Direct Co-Founder Access",
     summary:
-      "Go beyond static pages with reservation flows, digital catalogs, and tailored software built by five engineers.",
-    metric: "Built with Next.js",
-    cardEyebrow: "TAILORED ENGINEERING",
-    cardHeadline: "Software built around you",
-    cardDetail: "Clean TypeScript architecture that scales smoothly as your business grows.",
+      "Work directly with the five engineers and designers crafting your site—transparent timelines, flexible starter pricing, and zero agency handoffs.",
+    metric: "5 co-founders",
+    cardEyebrow: "04 · DIRECT PARTNERSHIP",
+    cardHeadline: "Built alongside the builders",
+    cardDetail:
+      "Fast iteration, clean code ownership, and ongoing support as your business grows.",
   },
 ];
 
 /**
- * Concept C: Calm editorial two-column layout using 1px hairlines (zero card clutter)
- * paired with atmospheric photography and floating glass UI cards.
+ * Editorial Process & Collective Edge section using 1px hairlines paired with
+ * atmospheric photography and a floating translucent UI preview card.
  */
-export function ConceptCEditorial() {
-  const [activeId, setActiveId] = useState<string>(PILLARS[0].id);
-  const activePillar = PILLARS.find((p) => p.id === activeId) ?? PILLARS[0];
+export function ProcessSection() {
+  const [activeId, setActiveId] = useState<string>(PROCESS_STEPS[0].id);
+  const activeStep =
+    PROCESS_STEPS.find((step) => step.id === activeId) ?? PROCESS_STEPS[0];
 
   return (
     <section
-      aria-labelledby="concept-c-heading"
+      aria-labelledby="process-heading"
       className="border-t border-[#ECEEF4] bg-white"
     >
-      <div className="mx-auto max-w-[1260px] px-5 py-20 sm:px-8 sm:py-24">
-        <div className="mb-8 flex items-center justify-center">
-          <span className="rounded-full border border-[#E6E8F0] bg-white px-3.5 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#5266EB]">
-            Concept C · Editorial Hairline List + Atmospheric Photography
-          </span>
-        </div>
-
+      <div className="mx-auto max-w-[1260px] px-5 py-20 sm:px-8 sm:py-24 lg:py-28">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
-          {/* Left: Pure Hairline Selector List (No Card Boxes, No Pill Clutter) */}
+          {/* Left: Editorial Hairline Selector List */}
           <Reveal direction="up" distancePx={18} className="lg:col-span-6">
             <h2
-              id="concept-c-heading"
+              id="process-heading"
               className="text-[2rem] font-normal leading-[1.12] tracking-[-0.028em] text-[#1E202B] sm:text-[2.65rem]"
             >
               Quiet craft for businesses that care how they show up
             </h2>
 
             <div className="mt-10 divide-y divide-[#ECEEF4] border-y border-[#ECEEF4]">
-              {PILLARS.map((pillar) => {
-                const isActive = pillar.id === activeId;
+              {PROCESS_STEPS.map((step) => {
+                const isActive = step.id === activeId;
                 return (
                   <button
-                    key={pillar.id}
+                    key={step.id}
                     type="button"
-                    onClick={() => setActiveId(pillar.id)}
+                    onClick={() => setActiveId(step.id)}
                     className={`w-full cursor-pointer py-5 text-left transition-all ${
                       isActive
                         ? "border-l-2 border-l-[#5266EB] pl-5"
@@ -107,15 +106,15 @@ export function ConceptCEditorial() {
                           isActive ? "text-[#5266EB]" : "text-[#1E202B]"
                         }`}
                       >
-                        {pillar.title}
+                        {step.title}
                       </span>
                       <span className="shrink-0 font-mono text-[12px] text-[#5A5E73]">
-                        {pillar.metric}
+                        {step.metric}
                       </span>
                     </div>
                     {isActive && (
                       <p className="mt-2.5 max-w-lg text-[14.5px] leading-[1.6] text-[#4A4E63]">
-                        {pillar.summary}
+                        {step.summary}
                       </p>
                     )}
                   </button>
@@ -124,7 +123,7 @@ export function ConceptCEditorial() {
             </div>
           </Reveal>
 
-          {/* Right: Atmospheric Photography + Floating Glass UI Card */}
+          {/* Right: Atmospheric Photography + Floating Translucent UI Card */}
           <Reveal
             direction="left"
             distancePx={20}
@@ -148,18 +147,18 @@ export function ConceptCEditorial() {
               <div className="absolute inset-x-5 bottom-5 rounded-2xl border border-white/25 bg-white/95 p-6 shadow-[0_24px_48px_-12px_rgba(16,20,32,0.28)] backdrop-blur-md sm:inset-x-7 sm:bottom-7">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-mono text-[11px] font-medium tracking-[0.06em] text-[#5266EB]">
-                    {activePillar.cardEyebrow}
+                    {activeStep.cardEyebrow}
                   </span>
                   <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#15803D]">
                     <span className="h-1.5 w-1.5 rounded-full bg-[#16A34A]" />
-                    {activePillar.metric}
+                    {activeStep.metric}
                   </span>
                 </div>
                 <h3 className="mt-2 text-[20px] font-medium tracking-[-0.015em] text-[#1E202B]">
-                  {activePillar.cardHeadline}
+                  {activeStep.cardHeadline}
                 </h3>
                 <p className="mt-1.5 text-[14px] leading-relaxed text-[#4A4E63]">
-                  {activePillar.cardDetail}
+                  {activeStep.cardDetail}
                 </p>
               </div>
             </div>

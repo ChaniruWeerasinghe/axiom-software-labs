@@ -38,10 +38,10 @@ const TABS: TabSpec[] = [
 const TIME_SLOTS = ["7:00 PM", "7:30 PM", "8:00 PM", "8:30 PM"] as const;
 
 /**
- * Concept A: Mercury-style centered editorial headline + interactive 4-tab
- * desktop & mobile live UI showcase window.
+ * Interactive 4-tab solutions showcase demonstrating each core client offering
+ * inside a clean light-mode browser preview.
  */
-export function ConceptAShowcase() {
+export function SolutionsShowcase() {
   const [activeTab, setActiveTab] = useState<TabId>("no-site");
   const [selectedSlot, setSelectedSlot] = useState<string>("7:30 PM");
   const [guestCount, setGuestCount] = useState<number>(2);
@@ -51,19 +51,12 @@ export function ConceptAShowcase() {
   return (
     <section
       id="services"
-      aria-labelledby="concept-a-heading"
-      className="mx-auto max-w-[1260px] px-5 py-20 sm:px-8 sm:py-24"
+      aria-labelledby="solutions-heading"
+      className="mx-auto max-w-[1260px] px-5 py-20 sm:px-8 sm:py-24 lg:py-28"
     >
-      {/* Subtle comparison label for review */}
-      <div className="mb-8 flex items-center justify-center">
-        <span className="rounded-full border border-[#E6E8F0] bg-white px-3.5 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#5266EB]">
-          Concept A · Tabbed Interactive Product Showcase
-        </span>
-      </div>
-
       <Reveal direction="up" distancePx={18} className="mx-auto max-w-2xl text-center">
         <h2
-          id="concept-a-heading"
+          id="solutions-heading"
           className="text-[2rem] font-normal leading-[1.12] tracking-[-0.028em] text-[#1E202B] sm:text-[2.75rem]"
         >
           Everything a local business needs to look unmistakable online
@@ -102,10 +95,9 @@ export function ConceptAShowcase() {
         </div>
       </Reveal>
 
-      {/* Mercury-style Interactive Showcase Stage */}
+      {/* Clean Browser Window Directly on White */}
       <Reveal direction="scale" distancePx={18} delayMs={110}>
         <div className="mt-10">
-          {/* Desktop Browser Frame */}
           <div className="mx-auto max-w-4xl overflow-hidden rounded-2xl border border-[#E6E8F0] bg-white shadow-[0_24px_64px_-16px_rgba(24,28,50,0.12)]">
             {/* Minimal Browser Chrome */}
             <div className="flex items-center justify-between border-b border-[#ECEEF4] bg-white px-4 py-3">
@@ -138,7 +130,7 @@ export function ConceptAShowcase() {
                       <p className="mt-1 text-[13px] text-[#5A5E73]">
                         4.7 ★ (318 reviews) · Colombo 03
                       </p>
-                      <div className="mt-4 flex items-center justify-between rounded-xl border border-[#FEE2E2] bg-[#FEF2F2]/60 px-3.5 py-2.5 text-[12.5px] text-[#B91C1C]">
+                      <div className="mt-4 flex items-center justify-between rounded-xl border border-[#FEE2E2] bg-[#FEF2F2] px-3.5 py-2.5 text-[12.5px] text-[#B91C1C]">
                         <span>Website: Not listed</span>
                         <span>Lost clicks</span>
                       </div>
@@ -245,9 +237,9 @@ export function ConceptAShowcase() {
                   </div>
                   <div className="space-y-3 md:col-span-6">
                     {[
-                      { label: "TLS / HTTPS Certificate", status: "Auto-Renewing", ok: true },
-                      { label: "Global Edge Cache", status: "38ms Response", ok: true },
-                      { label: "Legacy Broken Routes", status: "Cleanly Redirected", ok: true },
+                      { label: "TLS / HTTPS Certificate", status: "Auto-Renewing" },
+                      { label: "Global Edge Cache", status: "38ms Response" },
+                      { label: "Legacy Broken Routes", status: "Cleanly Redirected" },
                     ].map((row) => (
                       <div
                         key={row.label}

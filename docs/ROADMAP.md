@@ -11,14 +11,12 @@ Tasks are built sequentially and reviewed after each milestone before moving to 
 
 ## Upcoming Tasks
 
-- [x] **Task 2: Services & Value Proposition Section** (`#services` / `#pricing`)
-  - Showcase the 4 core client problem-to-solution offerings:
-    1. Businesses with no website
-    2. Outdated or non-mobile-friendly websites
-    3. Broken, slow, or offline websites
-    4. Custom web & software builds
-  - Highlight flexible starter pricing tiers cleanly on pure `#FFFFFF` surfaces with subtle `#E6E8F0` borders.
-  - Added scroll-aware header transition: fades out while scrolling inside the hero and returns as a light-mode sticky bar once past the hero section.
+- [x] **Task 2: Solutions, Before/After Proof, Process & Starter Pricing** (`#services` / `#pricing`)
+  - Interactive 4-tab solutions showcase (`SolutionsShowcase.tsx`) for No Website, Outdated & Slow, Broken or Offline, and Custom Software.
+  - Draggable Before/After audit slider (`BeforeAfterSection.tsx`) contrasting legacy broken sites with Axiom builds.
+  - Editorial process & collective edge section (`ProcessSection.tsx`) detailing Audit, Interactive Preview, SEO/Speed, and Direct Co-Founder Access.
+  - Flexible starter pricing tiers (`ServicesSection.tsx`) on pure `#FFFFFF` surfaces with subtle `#E6E8F0` borders.
+  - Scroll-aware header transition: fades out inside the hero and returns as a light-mode sticky bar once past the hero section.
 
 - [ ] **Task 3: Demo & Concept Projects Showcase** (`#work`)
   - Interactive concept gallery showcasing restaurant, cafe, and local storefront builds (NDA-safe demo work).

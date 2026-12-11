@@ -1,10 +1,10 @@
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { Navbar } from "@/components/layout/Navbar";
+import { BeforeAfterSection } from "@/components/sections/BeforeAfterSection";
 import { HeroSection } from "@/components/sections/HeroSection";
+import { ProcessSection } from "@/components/sections/ProcessSection";
 import { ServicesSection } from "@/components/sections/ServicesSection";
-import { ConceptAShowcase } from "@/components/sections/concepts/ConceptAShowcase";
-import { ConceptBComparison } from "@/components/sections/concepts/ConceptBComparison";
-import { ConceptCEditorial } from "@/components/sections/concepts/ConceptCEditorial";
+import { SolutionsShowcase } from "@/components/sections/SolutionsShowcase";
 
 export default function Home() {
   return (
@@ -13,9 +13,9 @@ export default function Home() {
       <Navbar variant="sticky" />
       <main className="flex-1">
         <HeroSection />
-        <ConceptAShowcase />
-        <ConceptBComparison />
-        <ConceptCEditorial />
+        <SolutionsShowcase />
+        <BeforeAfterSection />
+        <ProcessSection />
         <ServicesSection />
       </main>
     </div>
