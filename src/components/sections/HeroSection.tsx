@@ -166,7 +166,7 @@ export function HeroSection() {
         ref={contentLayerRef}
         className="relative z-20 mx-auto flex w-full max-w-4xl flex-1 flex-col items-center px-5 pt-10 text-center will-change-transform sm:px-8 sm:pt-14 md:pt-16"
       >
-        <h1 className="animate-axiom-headline max-w-3xl text-[2.45rem] font-normal leading-[1.08] tracking-[-0.03em] text-white drop-shadow-[0_2px_18px_rgba(16,20,32,0.28)] sm:text-[3.5rem] md:text-[4.15rem]">
+        <h1 className="animate-axiom-headline max-w-4xl text-[2.35rem] font-normal leading-[1.08] tracking-[-0.03em] text-white drop-shadow-[0_2px_18px_rgba(16,20,32,0.28)] sm:text-[3.25rem] md:text-[3.85rem]">
           {SITE_CONFIG.hero.headline}
         </h1>
 
