@@ -43,15 +43,6 @@ export function BeforeAfterSection() {
   useEffect(() => {
     if (isHovering || isDragging) return undefined;
 
-    try {
-      const reducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-      ).matches;
-      if (reducedMotion) return undefined;
-    } catch {
-      return undefined;
-    }
-
     let rafId = 0;
     let lastTime = performance.now();
 
@@ -60,9 +51,9 @@ export function BeforeAfterSection() {
       lastTime = now;
 
       if (now >= manualPauseUntilRef.current) {
-        // Gentle ~6.5s full cycle oscillating smoothly between 20% and 80%
-        phaseRef.current += dt * ((Math.PI * 2) / 6.5);
-        const nextPercent = 50 + 30 * Math.sin(phaseRef.current);
+        // Gentle ~5.2s full cycle oscillating smoothly between 18% and 82%
+        phaseRef.current += dt * ((Math.PI * 2) / 5.2);
+        const nextPercent = 50 + 32 * Math.sin(phaseRef.current);
         applySplitToDom(nextPercent);
       }
 
@@ -158,18 +149,22 @@ export function BeforeAfterSection() {
         <Reveal direction="scale" distancePx={18} delayMs={90}>
           <div
             ref={frameRef}
-            onMouseEnter={() => {
-              setIsHovering(true);
-              setSplitPercent(currentSplitRef.current);
+            onPointerEnter={(e) => {
+              if (e.pointerType === "mouse") {
+                setIsHovering(true);
+                setSplitPercent(currentSplitRef.current);
+              }
             }}
-            onMouseLeave={() => {
+            onPointerLeave={() => {
               setIsHovering(false);
               setIsDragging(false);
               syncPhaseFromPercent(currentSplitRef.current);
             }}
             onPointerDown={(e) => {
               setIsDragging(true);
-              setIsHovering(true);
+              if (e.pointerType === "mouse") {
+                setIsHovering(true);
+              }
               updateSplitFromClientX(e.clientX);
               e.currentTarget.setPointerCapture(e.pointerId);
             }}
@@ -178,8 +173,16 @@ export function BeforeAfterSection() {
                 updateSplitFromClientX(e.clientX);
               }
             }}
-            onPointerUp={() => setIsDragging(false)}
-            onPointerCancel={() => setIsDragging(false)}
+            onPointerUp={(e) => {
+              setIsDragging(false);
+              if (e.pointerType !== "mouse") {
+                setIsHovering(false);
+              }
+            }}
+            onPointerCancel={() => {
+              setIsDragging(false);
+              setIsHovering(false);
+            }}
             className="relative mt-10 h-[430px] w-full cursor-ew-resize select-none overflow-hidden rounded-[28px] border border-[#E6E8F0] bg-white shadow-[0_24px_64px_-16px_rgba(24,28,50,0.12)] touch-pan-y sm:h-[460px]"
           >
             {/* BASE LAYER (z-0): Modern Axiom Build */}

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import { useLenis } from "lenis/react";
 import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
 import { NavDropdown } from "@/components/ui/NavDropdown";
 import { useToast } from "@/components/ui/Toast";
@@ -95,43 +96,51 @@ export function Navbar({ variant = "hero" }: NavbarProps) {
     }, 90);
   }, [clearCloseTimer]);
 
-  useEffect(() => {
-    const updateScrollVisibility = () => {
-      try {
-        if (variant === "hero") {
-          const nextVisible = window.scrollY <= 40;
-          setIsVisible((prev) => {
-            if (prev && !nextVisible) {
-              closeDropdown();
-              setMobileOpen(false);
-            }
-            return nextVisible;
-          });
-        } else {
-          const heroEl = document.getElementById("hero-section");
-          const heroBottom = heroEl
-            ? heroEl.getBoundingClientRect().bottom
-            : 0;
-          const nextVisible = heroEl ? heroBottom <= 64 : window.scrollY > 560;
-          setIsVisible((prev) => {
-            if (prev && !nextVisible) {
-              closeDropdown();
-              setMobileOpen(false);
-            }
-            return nextVisible;
-          });
-        }
-      } catch {
-        // Safe fallback
-      }
-    };
+  const updateScrollVisibility = useCallback(() => {
+    try {
+      const scrollY = window.scrollY;
+      const heroEl = document.getElementById("hero-section");
+      const rect = heroEl?.getBoundingClientRect();
+      const hasValidHero = Boolean(rect && rect.height > 120);
 
+      let mode: "hero" | "hidden" | "sticky" = "hidden";
+      if (hasValidHero && rect) {
+        if (rect.bottom <= 64 && scrollY > 150) {
+          mode = "sticky";
+        } else if (scrollY <= 40) {
+          mode = "hero";
+        }
+      } else if (scrollY <= 40) {
+        mode = "hero";
+      } else if (scrollY > 560) {
+        mode = "sticky";
+      }
+
+      const nextVisible = mode === variant;
+      setIsVisible((prev) => {
+        if (prev && !nextVisible) {
+          closeDropdown();
+          setMobileOpen(false);
+        }
+        return nextVisible;
+      });
+    } catch {
+      // Safe fallback
+    }
+  }, [closeDropdown, variant]);
+
+  useLenis(() => {
+    updateScrollVisibility();
+  });
+
+  useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth >= 1024) {
         setMobileOpen(false);
       } else {
         closeDropdown();
       }
+      updateScrollVisibility();
     };
 
     const handleOutsideClick = (event: MouseEvent) => {
@@ -153,19 +162,26 @@ export function Navbar({ variant = "hero" }: NavbarProps) {
       }
     };
 
-    updateScrollVisibility();
+    const rafId = requestAnimationFrame(updateScrollVisibility);
+    const settleTimer = setTimeout(updateScrollVisibility, 120);
     window.addEventListener("scroll", updateScrollVisibility, { passive: true });
+    window.addEventListener("pageshow", updateScrollVisibility);
+    window.addEventListener("load", updateScrollVisibility);
     window.addEventListener("resize", handleResize);
     document.addEventListener("mousedown", handleOutsideClick);
     document.addEventListener("keydown", handleKeyDown);
     return () => {
+      cancelAnimationFrame(rafId);
+      clearTimeout(settleTimer);
       window.removeEventListener("scroll", updateScrollVisibility);
+      window.removeEventListener("pageshow", updateScrollVisibility);
+      window.removeEventListener("load", updateScrollVisibility);
       window.removeEventListener("resize", handleResize);
       document.removeEventListener("mousedown", handleOutsideClick);
       document.removeEventListener("keydown", handleKeyDown);
       clearCloseTimer();
     };
-  }, [clearCloseTimer, closeDropdown, variant]);
+  }, [clearCloseTimer, closeDropdown, updateScrollVisibility]);
 
   const handleSectionLink = (
     e: React.MouseEvent<HTMLAnchorElement>,
@@ -220,15 +236,15 @@ export function Navbar({ variant = "hero" }: NavbarProps) {
   const tone = isHeroVariant ? "light" : "dark";
 
   const wrapperClasses = isHeroVariant
-    ? `relative z-30 w-full transition-all duration-300 ease-out ${
+    ? `relative z-30 w-full transition-all duration-200 ease-out ${
         isVisible
           ? "translate-y-0 opacity-100"
           : "-translate-y-2 pointer-events-none opacity-0"
       }`
-    : `fixed inset-x-0 top-0 z-40 w-full border-b border-[#ECEEF4] bg-white/95 backdrop-blur-md shadow-[0_8px_30px_rgba(24,28,50,0.06)] transition-all duration-300 ease-out ${
+    : `fixed inset-x-0 top-0 z-40 w-full border-b border-[#1E202B]/5 bg-white/40 backdrop-blur-xl ${
         isVisible
-          ? "translate-y-0 opacity-100"
-          : "-translate-y-3 pointer-events-none opacity-0"
+          ? "translate-y-0 opacity-100 transition-all duration-250 ease-out"
+          : "-translate-y-3 pointer-events-none opacity-0 transition-none"
       }`;
 
   const navPaddingClass = isHeroVariant ? "py-5" : "py-3.5";
