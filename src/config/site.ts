@@ -5,6 +5,29 @@ export interface NavGroup {
   items: DropdownOption[];
 }
 
+export interface ServiceItem {
+  id: string;
+  step: string;
+  badge: string;
+  title: string;
+  problem: string;
+  solution: string;
+  outcome: string;
+}
+
+export interface PricingTier {
+  id: string;
+  name: string;
+  badge?: string;
+  audience: string;
+  timeline: string;
+  priceLabel: string;
+  description: string;
+  features: string[];
+  ctaLabel: string;
+  featured?: boolean;
+}
+
 export const SITE_CONFIG = {
   brandName: "Axiom Software Labs",
   shortBrand: "AXIOM LABS",
@@ -105,3 +128,115 @@ export const NAV_GROUPS: NavGroup[] = [
     ],
   },
 ];
+
+export const SERVICES_SECTION = {
+  eyebrow: "What we solve",
+  headline: "Built for businesses ready to look the part online",
+  subheadline:
+    "Whether prospects find you on Google Maps with no site at all or click an outdated link that fails on mobile, we turn first impressions into customers.",
+  items: [
+    {
+      id: "new-website",
+      step: "01",
+      badge: "No Website Yet",
+      title: "New Website Launch",
+      problem:
+        "Customers search your name on Google Maps, only to leave when there is no official site to check your menu, hours, or credibility.",
+      solution:
+        "We design and launch a crisp, mobile-first web storefront in days—aligned with your Google Business profile and clear customer actions.",
+      outcome: "Starter Launch",
+    },
+    {
+      id: "modern-redesign",
+      step: "02",
+      badge: "Outdated & Slow",
+      title: "Modern Mobile Redesign",
+      problem:
+        "Desktop-era layouts, pinch-to-zoom menus, and slow pages quietly turn away mobile visitors before they ever book or visit.",
+      solution:
+        "We rebuild your visual presence with calm luxury typography, thumb-friendly navigation, and sub-second page transitions.",
+      outcome: "Mobile-First Refresh",
+    },
+    {
+      id: "site-recovery",
+      step: "03",
+      badge: "Broken or Offline",
+      title: "Site Recovery & Edge Hosting",
+      problem:
+        "Expired SSL warnings, broken links, or down hosting cost you immediate trust whenever someone clicks your link.",
+      solution:
+        "We rescue your domain, migrate you onto reliable global edge hosting with automatic HTTPS, and eliminate recurring server headaches.",
+      outcome: "Zero-Downtime Edge",
+    },
+    {
+      id: "custom-software",
+      step: "04",
+      badge: "Tailored Systems",
+      title: "Custom Web & Software",
+      problem:
+        "Generic templates hit a wall when you need interactive digital menus, table inquiry flows, or custom business dashboards.",
+      solution:
+        "Our five-engineer collective builds clean, maintainable Next.js applications tailored around how your business actually operates.",
+      outcome: "Bespoke Engineering",
+    },
+  ] satisfies ServiceItem[],
+};
+
+export const PRICING_SECTION = {
+  eyebrow: "Flexible starter pricing",
+  headline: "Transparent starting points, scoped to your stage",
+  subheadline:
+    "Start lean with a high-craft landing presence or scale into custom software—every tier is built for speed, SEO, and long-term ownership.",
+  tiers: [
+    {
+      id: "starter-launch",
+      name: "Starter Presence",
+      audience: "Ideal for businesses with no website yet",
+      timeline: "5–7 days turnaround",
+      priceLabel: "Flexible Starter",
+      description:
+        "Everything a restaurant, cafe, or local service needs to look credible from a Google Maps or social link.",
+      features: [
+        "Custom single-page or core storefront design",
+        "Mobile-first responsive layout & fast load speed",
+        "Menu, services, hours & Google Maps integration",
+        "Core SEO metadata, Open Graph & SSL setup",
+      ],
+      ctaLabel: "Choose Starter",
+    },
+    {
+      id: "modern-redesign",
+      name: "Modern Redesign",
+      badge: "Most Popular",
+      audience: "Ideal for outdated or broken/down websites",
+      timeline: "7–10 days turnaround",
+      priceLabel: "Tailored Upgrade",
+      description:
+        "A complete visual and technical overhaul that replaces slow legacy pages with high-converting modern architecture.",
+      features: [
+        "Full UI/UX refresh tailored to your brand",
+        "Broken link, SSL & domain recovery included",
+        "Multi-section showcase & validated inquiry forms",
+        "Edge CDN deployment & 30-day launch support",
+      ],
+      ctaLabel: "Choose Redesign",
+      featured: true,
+    },
+    {
+      id: "custom-build",
+      name: "Custom Web & Software",
+      audience: "Ideal for growing teams needing custom workflows",
+      timeline: "Scoped by milestone",
+      priceLabel: "Custom Quote",
+      description:
+        "Bespoke web applications, booking or reservation flows, and custom tooling engineered directly with our collective.",
+      features: [
+        "Custom Next.js architecture & interactive features",
+        "Tailored reservation, ordering, or portal flows",
+        "Structured data SEO & analytics instrumentation",
+        "Direct collaboration with our engineering team",
+      ],
+      ctaLabel: "Discuss Scope",
+    },
+  ] satisfies PricingTier[],
+};

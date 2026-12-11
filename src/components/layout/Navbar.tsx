@@ -5,10 +5,18 @@ import { NavDropdown } from "@/components/ui/NavDropdown";
 import { useToast } from "@/components/ui/Toast";
 import { NAV_GROUPS, SITE_CONFIG } from "@/config/site";
 
+interface NavbarProps {
+  /**
+   * "hero" renders inside the hero top area and fades out on scroll.
+   * "sticky" renders as a fixed white header once the user scrolls past the hero section.
+   */
+  variant?: "hero" | "sticky";
+}
+
 /**
  * Geometric circular brand mark for Axiom Software Labs.
  */
-function AxiomLogoMark() {
+function AxiomLogoMark({ className }: { className?: string }) {
   return (
     <svg
       width="26"
@@ -16,10 +24,24 @@ function AxiomLogoMark() {
       viewBox="0 0 28 28"
       fill="none"
       aria-hidden="true"
-      className="shrink-0 text-white"
+      className={`shrink-0 ${className ?? "text-white"}`}
     >
-      <circle cx="14" cy="14" r="12" stroke="currentColor" strokeWidth="1.25" strokeOpacity="0.85" />
-      <circle cx="14" cy="14" r="7.5" stroke="currentColor" strokeWidth="1.1" strokeOpacity="0.65" />
+      <circle
+        cx="14"
+        cy="14"
+        r="12"
+        stroke="currentColor"
+        strokeWidth="1.25"
+        strokeOpacity="0.85"
+      />
+      <circle
+        cx="14"
+        cy="14"
+        r="7.5"
+        stroke="currentColor"
+        strokeWidth="1.1"
+        strokeOpacity="0.65"
+      />
       <path
         d="M14 5.5L19.5 19.5H16.6L15.4 16.3H12.6L11.4 19.5H8.5L14 5.5ZM14 10.1L13.1 13.9H14.9L14 10.1Z"
         fill="currentColor"
@@ -29,14 +51,16 @@ function AxiomLogoMark() {
 }
 
 /**
- * Hero-integrated responsive navigation bar with custom dropdowns and mobile drawer.
+ * Scroll-aware navigation bar with custom dropdowns and responsive mobile drawer.
  */
-export function Navbar() {
+export function Navbar({ variant = "hero" }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [expandedMobileGroup, setExpandedMobileGroup] = useState<string | null>(
     null
   );
+  const [isVisible, setIsVisible] = useState(variant === "hero");
+
   const desktopNavRef = useRef<HTMLDivElement>(null);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const { showToast } = useToast();
@@ -70,6 +94,36 @@ export function Navbar() {
   }, [clearCloseTimer]);
 
   useEffect(() => {
+    const updateScrollVisibility = () => {
+      try {
+        if (variant === "hero") {
+          const nextVisible = window.scrollY <= 40;
+          setIsVisible((prev) => {
+            if (prev && !nextVisible) {
+              closeDropdown();
+              setMobileOpen(false);
+            }
+            return nextVisible;
+          });
+        } else {
+          const heroEl = document.getElementById("hero-section");
+          const heroBottom = heroEl
+            ? heroEl.getBoundingClientRect().bottom
+            : 0;
+          const nextVisible = heroEl ? heroBottom <= 64 : window.scrollY > 560;
+          setIsVisible((prev) => {
+            if (prev && !nextVisible) {
+              closeDropdown();
+              setMobileOpen(false);
+            }
+            return nextVisible;
+          });
+        }
+      } catch {
+        // Safe fallback
+      }
+    };
+
     const handleResize = () => {
       if (window.innerWidth >= 1024) {
         setMobileOpen(false);
@@ -77,6 +131,7 @@ export function Navbar() {
         closeDropdown();
       }
     };
+
     const handleOutsideClick = (event: MouseEvent) => {
       try {
         if (
@@ -89,22 +144,26 @@ export function Navbar() {
         closeDropdown();
       }
     };
+
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         closeDropdown();
       }
     };
 
+    updateScrollVisibility();
+    window.addEventListener("scroll", updateScrollVisibility, { passive: true });
     window.addEventListener("resize", handleResize);
     document.addEventListener("mousedown", handleOutsideClick);
     document.addEventListener("keydown", handleKeyDown);
     return () => {
+      window.removeEventListener("scroll", updateScrollVisibility);
       window.removeEventListener("resize", handleResize);
       document.removeEventListener("mousedown", handleOutsideClick);
       document.removeEventListener("keydown", handleKeyDown);
       clearCloseTimer();
     };
-  }, [clearCloseTimer, closeDropdown]);
+  }, [clearCloseTimer, closeDropdown, variant]);
 
   const handleSectionLink = (
     e: React.MouseEvent<HTMLAnchorElement>,
@@ -130,19 +189,70 @@ export function Navbar() {
     }
   };
 
+  const handleStartProjectClick = (
+    e: React.MouseEvent<HTMLAnchorElement>
+  ) => {
+    try {
+      e.preventDefault();
+      setMobileOpen(false);
+      const emailWrap = document.getElementById("hero-email");
+      const emailInput = document.getElementById(
+        "hero-email-input"
+      ) as HTMLInputElement | null;
+      if (variant === "sticky" && emailWrap) {
+        emailWrap.scrollIntoView({ behavior: "smooth", block: "center" });
+        setTimeout(() => {
+          emailInput?.focus({ preventScroll: true });
+        }, 350);
+      } else {
+        emailInput?.focus();
+      }
+    } catch {
+      // Safe fallback
+    }
+  };
+
+  const isHeroVariant = variant === "hero";
+  const tone = isHeroVariant ? "light" : "dark";
+
+  const wrapperClasses = isHeroVariant
+    ? `relative z-30 w-full transition-all duration-300 ease-out ${
+        isVisible
+          ? "translate-y-0 opacity-100"
+          : "-translate-y-2 pointer-events-none opacity-0"
+      }`
+    : `fixed inset-x-0 top-0 z-40 w-full border-b border-[#ECEEF4] bg-white/95 backdrop-blur-md shadow-[0_8px_30px_rgba(24,28,50,0.06)] transition-all duration-300 ease-out ${
+        isVisible
+          ? "translate-y-0 opacity-100"
+          : "-translate-y-3 pointer-events-none opacity-0"
+      }`;
+
+  const navPaddingClass = isHeroVariant ? "py-5" : "py-3.5";
+
   return (
-    <header className="relative z-30 w-full">
+    <header aria-hidden={!isVisible} className={wrapperClasses}>
       <nav
-        aria-label="Primary Navigation"
-        className="mx-auto flex max-w-[1260px] items-center justify-between px-5 py-5 sm:px-8"
+        aria-label={isHeroVariant ? "Primary Navigation" : "Sticky Navigation"}
+        className={`mx-auto flex max-w-[1260px] items-center justify-between px-5 sm:px-8 ${navPaddingClass}`}
       >
         {/* Brand */}
         <a
           href="#"
-          className="inline-flex items-center gap-2.5 text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+          tabIndex={isVisible ? 0 : -1}
+          className={`inline-flex items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-4 ${
+            isHeroVariant
+              ? "text-white focus-visible:outline-white"
+              : "text-[#1E202B] focus-visible:outline-[#5266EB]"
+          }`}
         >
-          <AxiomLogoMark />
-          <span className="text-[13px] font-semibold tracking-[0.2em] text-white">
+          <AxiomLogoMark
+            className={isHeroVariant ? "text-white" : "text-[#1E202B]"}
+          />
+          <span
+            className={`text-[13px] font-semibold tracking-[0.2em] ${
+              isHeroVariant ? "text-white" : "text-[#1E202B]"
+            }`}
+          >
             {SITE_CONFIG.shortBrand}
           </span>
         </a>
@@ -154,6 +264,7 @@ export function Navbar() {
               key={group.label}
               label={group.label}
               items={group.items}
+              tone={tone}
               isOpen={activeDropdown === group.label}
               onOpen={() => openDropdown(group.label)}
               onToggle={() =>
@@ -178,9 +289,14 @@ export function Navbar() {
           ))}
           <a
             href="#pricing"
+            tabIndex={isVisible ? 0 : -1}
             onMouseEnter={closeDropdown}
             onClick={(e) => handleSectionLink(e, "#pricing", "Pricing")}
-            className="rounded-full px-3.5 py-2 text-[14px] font-normal text-white/90 transition-colors hover:bg-white/10 hover:text-white"
+            className={`rounded-full px-3.5 py-2 text-[14px] font-normal transition-colors ${
+              isHeroVariant
+                ? "text-white/90 hover:bg-white/10 hover:text-white"
+                : "text-[#1E202B] hover:bg-[#F4F6FF] hover:text-[#5266EB]"
+            }`}
           >
             Pricing
           </a>
@@ -190,25 +306,25 @@ export function Navbar() {
         <div className="hidden items-center gap-4 lg:flex">
           <a
             href="#contact"
+            tabIndex={isVisible ? 0 : -1}
             onClick={(e) => handleSectionLink(e, "#contact", "Contact")}
-            className="px-2 py-2 text-[14px] font-normal text-white/90 transition-colors hover:text-white"
+            className={`px-2 py-2 text-[14px] font-normal transition-colors ${
+              isHeroVariant
+                ? "text-white/90 hover:text-white"
+                : "text-[#1E202B] hover:text-[#5266EB]"
+            }`}
           >
             Contact
           </a>
           <a
             href="#hero-email"
-            onClick={(e) => {
-              try {
-                e.preventDefault();
-                const emailInput = document.getElementById(
-                  "hero-email-input"
-                ) as HTMLInputElement | null;
-                emailInput?.focus();
-              } catch {
-                // ignore focus error
-              }
-            }}
-            className="inline-flex items-center justify-center rounded-full bg-[#5266EB] px-5 py-2.5 text-[14px] font-medium text-white shadow-[0_4px_14px_rgba(82,102,235,0.4)] transition-all hover:bg-[#4357D8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            tabIndex={isVisible ? 0 : -1}
+            onClick={handleStartProjectClick}
+            className={`inline-flex items-center justify-center rounded-full bg-[#5266EB] px-5 py-2.5 text-[14px] font-medium text-white shadow-[0_4px_14px_rgba(82,102,235,0.35)] transition-all hover:bg-[#4357D8] focus-visible:outline-2 focus-visible:outline-offset-2 ${
+              isHeroVariant
+                ? "focus-visible:outline-white"
+                : "focus-visible:outline-[#5266EB]"
+            }`}
           >
             Start a project
           </a>
@@ -217,10 +333,15 @@ export function Navbar() {
         {/* Mobile Hamburger */}
         <button
           type="button"
+          tabIndex={isVisible ? 0 : -1}
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
           onClick={() => setMobileOpen((prev) => !prev)}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/15 text-white backdrop-blur-md transition-colors hover:bg-white/25 lg:hidden"
+          className={`inline-flex h-10 w-10 items-center justify-center rounded-full border transition-colors lg:hidden ${
+            isHeroVariant
+              ? "border-white/25 bg-white/15 text-white backdrop-blur-md hover:bg-white/25"
+              : "border-[#E6E8F0] bg-white text-[#1E202B] hover:bg-[#F4F6FF]"
+          }`}
         >
           {mobileOpen ? (
             <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
@@ -245,8 +366,8 @@ export function Navbar() {
       </nav>
 
       {/* Mobile Drawer */}
-      {mobileOpen && (
-        <div className="mx-4 mt-1 rounded-2xl border border-[#E6E8F0] bg-white p-4 shadow-[0_24px_48px_-12px_rgba(24,28,50,0.22)] lg:hidden">
+      {mobileOpen && isVisible && (
+        <div className="mx-4 mb-3 mt-1 rounded-2xl border border-[#E6E8F0] bg-white p-4 shadow-[0_24px_48px_-12px_rgba(24,28,50,0.22)] lg:hidden">
           <div className="flex flex-col divide-y divide-[#ECEEF4]">
             {NAV_GROUPS.map((group) => {
               const isExpanded = expandedMobileGroup === group.label;
@@ -323,14 +444,7 @@ export function Navbar() {
           <div className="mt-4">
             <a
               href="#hero-email"
-              onClick={(e) => {
-                e.preventDefault();
-                setMobileOpen(false);
-                const emailInput = document.getElementById(
-                  "hero-email-input"
-                ) as HTMLInputElement | null;
-                emailInput?.focus();
-              }}
+              onClick={handleStartProjectClick}
               className="flex w-full items-center justify-center rounded-full bg-[#5266EB] px-5 py-3 text-[14px] font-medium text-white transition-colors hover:bg-[#4357D8]"
             >
               Start a project

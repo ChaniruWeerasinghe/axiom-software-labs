@@ -13,6 +13,7 @@ interface NavDropdownProps {
   label: string;
   items: DropdownOption[];
   isOpen: boolean;
+  tone?: "light" | "dark";
   onOpen: () => void;
   onToggle: () => void;
   onClose: () => void;
@@ -22,11 +23,13 @@ interface NavDropdownProps {
 
 /**
  * Custom-designed controlled navigation dropdown panel matching the light luxury theme.
+ * `tone="light"` renders white text over the hero backdrop; `tone="dark"` renders charcoal text over the sticky white header.
  */
 export function NavDropdown({
   label,
   items,
   isOpen,
+  tone = "light",
   onOpen,
   onToggle,
   onClose,
@@ -34,6 +37,15 @@ export function NavDropdown({
   onSelectItem,
 }: NavDropdownProps) {
   const menuId = useId();
+
+  const triggerToneClasses =
+    tone === "light"
+      ? isOpen
+        ? "bg-white/15 text-white focus-visible:outline-white"
+        : "text-white/90 hover:bg-white/10 hover:text-white focus-visible:outline-white"
+      : isOpen
+        ? "bg-[#F4F6FF] text-[#5266EB] focus-visible:outline-[#5266EB]"
+        : "text-[#1E202B] hover:bg-[#F4F6FF] hover:text-[#5266EB] focus-visible:outline-[#5266EB]";
 
   return (
     <div
@@ -46,11 +58,7 @@ export function NavDropdown({
         aria-expanded={isOpen}
         aria-controls={menuId}
         onClick={onToggle}
-        className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[14px] font-normal transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
-          isOpen
-            ? "bg-white/15 text-white"
-            : "text-white/90 hover:bg-white/10 hover:text-white"
-        }`}
+        className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[14px] font-normal transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 ${triggerToneClasses}`}
       >
         <span>{label}</span>
         <svg

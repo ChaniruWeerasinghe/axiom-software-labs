@@ -108,6 +108,7 @@ export function HeroSection() {
 
   return (
     <section
+      id="hero-section"
       aria-label="Hero"
       className="relative flex min-h-[calc(100vh-44px)] w-full flex-col justify-between overflow-hidden bg-[#1D2330]"
     >
@@ -130,7 +131,7 @@ export function HeroSection() {
       </div>
 
       {/* Integrated Navigation Bar */}
-      <Navbar />
+      <Navbar variant="hero" />
 
       {/* Centered Editorial Headline & CTA Cluster */}
       <div className="relative z-20 mx-auto flex w-full max-w-4xl flex-1 flex-col items-center px-5 pt-10 text-center sm:px-8 sm:pt-14 md:pt-16">
