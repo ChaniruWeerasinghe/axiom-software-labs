@@ -7,9 +7,9 @@ All pages and sections for Axiom Software Labs must match the editorial luxury a
 - **Mode:** Light theme only. Do not add dark-mode toggles or `prefers-color-scheme: dark` overrides.
 - **Primary Surface Background:** Pure crisp white (`#FFFFFF`).
 - **Secondary / Elevated Card Surface:** Crisp white (`#FFFFFF`) with subtle border (`#E6E8F0`) and soft shadow (`0 20px 50px -12px rgba(24, 28, 50, 0.16)`).
-- **No Grey Backgrounds:** Do not use grey fills (`bg-zinc-*`, `bg-gray-*`, `bg-slate-*`) for cards, overlays, or light-mode section backgrounds. Use crisp white (`#FFFFFF`), subtle indigo-tinted hover states (`#F4F6FF`), or clean structural hairlines (`#ECEEF4`).
+- **No Grey Backgrounds:** Do not use grey fills (`bg-zinc-*`, `bg-gray-*`, `bg-slate-*`) for cards, overlays, or light-mode section backgrounds. Use crisp white (`#FFFFFF`), subtle indigo-tinted hover states (`#F2FAF6`), or clean structural hairlines (`#ECEEF4`).
 - **Primary Typography Color:** Very dark charcoal (`#1E202B`) for headings and primary text, muted slate-indigo (`#4A4E63` / `#5A5E73`) for supporting copy. Never use pure `#000000`.
-- **Primary Brand Accent:** Cobalt indigo (`#5266EB`), hover (`#4357D8`), soft badge surface (`#EEF1FE` with `#4357D8` text).
+- **Primary Brand Accent:** Botanical green (`#347455`), hover (`#285C43`), soft badge surface (`#EDF7F2` with `#285C43` text).
 - **Hero / Photo Overlay Typography:** Crisp white (`#FFFFFF` and `rgba(255,255,255,0.9)`) over a controlled atmospheric gradient scrim so contrast stays high across all screen sizes.
 
 ## 2. Typography
@@ -43,6 +43,6 @@ All forms must include real-time validation warnings (during or after typing) an
 ## 6. Motion, Scroll & Loading Standards
 
 - **Lenis Smooth Scrolling:** Global smooth scrolling is managed by `SmoothScrollProvider` (`src/components/providers/SmoothScrollProvider.tsx`). Do not add `scroll-behavior: smooth;` in CSS; use `useSmoothScroll().scrollToTarget(...)` for programmatic anchor scrolling.
-- **Hidden Browser Scrollbar:** Default scrollbars are hidden cleanly in `globals.css`; spatial feedback is provided via the fixed `2px` cobalt scroll-progress hairline at the top of the viewport.
-- **Section Alignment Transitions:** Wrap section headers and card grids in `<Reveal>` (`src/components/ui/Reveal.tsx`) with subtle directional alignment (`up`, `left`, `right`) and staggered `delayMs` values.
-- **Loading States:** Route-level loading uses `src/app/loading.tsx` with the `.animate-axiom-shimmer` `#F4F6FF` / `#E5Eafe` gradient (never grey). Keep initial hero `<h1>` visible without blocking overlays to protect LCP and SEO.
+- **Hidden Browser Scrollbar:** Default scrollbars are hidden cleanly in `globals.css`; spatial feedback is provided via the fixed `2px` botanical green scroll-progress hairline at the top of the viewport.
+- **Section Alignment Transitions:** Wrap section headers and card grids in `<Reveal>` (`src/components/ui/Reveal.tsx`) or per-element `useInView` (`src/lib/useInView.ts`) so animations replay cleanly on forward and backward scroll. See [docs/MOTION_AND_TRANSITIONS.md](docs/MOTION_AND_TRANSITIONS.md) for full choreography, parallax, grid dissolve, and cursor rules.
+- **Loading States:** Route-level loading uses `src/app/loading.tsx` with the `.animate-axiom-shimmer` `#F2FAF6` / `#DDF1E7` gradient (never grey). Keep initial hero `<h1>` visible without blocking overlays to protect LCP and SEO.

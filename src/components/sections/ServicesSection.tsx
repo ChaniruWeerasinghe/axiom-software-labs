@@ -3,8 +3,10 @@
 import React, { useState } from "react";
 import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
 import { Reveal } from "@/components/ui/Reveal";
+import { RoboticTypeText } from "@/components/ui/RoboticTypeText";
 import { useToast } from "@/components/ui/Toast";
 import { PRICING_SECTION } from "@/config/site";
+import { useInView } from "@/lib/useInView";
 
 /**
  * Clean editorial Flexible Starter Pricing section (retained below Section 2 concepts).
@@ -13,6 +15,15 @@ export function ServicesSection() {
   const [selectedTierId, setSelectedTierId] = useState<string>("modern-redesign");
   const { showToast } = useToast();
   const { scrollToTarget } = useSmoothScroll();
+  const { ref: headerRef, inView: isHeaderInView } = useInView<HTMLDivElement>({
+    threshold: 0.14,
+    rootMargin: "-64px 0px -32px 0px",
+  });
+  const { ref: gridRef, inView: isGridInView } = useInView<HTMLDivElement>({
+    threshold: 0.1,
+    rootMargin: "-40px 0px -24px 0px",
+  });
+  const headingWords = PRICING_SECTION.headline.split(" ");
 
   const handleSelectTier = (tierId: string, tierName: string) => {
     try {
@@ -54,23 +65,50 @@ export function ServicesSection() {
       className="border-t border-[#ECEEF4] bg-white text-[#1E202B]"
     >
       <div className="mx-auto max-w-[1260px] px-5 py-20 sm:px-8 sm:py-24 lg:py-28">
-        <Reveal direction="up" distancePx={20}>
-          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-            <div className="max-w-2xl">
-              <h2
-                id="pricing-heading"
-                className="text-[2rem] font-normal leading-[1.12] tracking-[-0.028em] text-[#1E202B] sm:text-[2.65rem]"
-              >
-                {PRICING_SECTION.headline}
-              </h2>
-            </div>
-            <p className="max-w-md text-[15.5px] leading-[1.6] text-[#4A4E63]">
-              {PRICING_SECTION.subheadline}
-            </p>
+        <div
+          ref={headerRef}
+          className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end"
+        >
+          <div className="max-w-2xl">
+            <h2
+              id="pricing-heading"
+              className="text-[2rem] font-normal leading-[1.12] tracking-[-0.028em] text-[#1E202B] sm:text-[2.65rem]"
+            >
+              {headingWords.map((word, index) => (
+                <span
+                  key={`${word}-${index}`}
+                  className="inline-block overflow-hidden align-bottom pb-1"
+                >
+                  <span
+                    className={
+                      isHeaderInView
+                        ? "animate-axiom-word-up inline-block"
+                        : "inline-block translate-y-[115%] opacity-0"
+                    }
+                    style={
+                      isHeaderInView
+                        ? { animationDelay: `${60 + index * 60}ms` }
+                        : undefined
+                    }
+                  >
+                    {word}
+                  </span>
+                  {index < headingWords.length - 1 ? "\u00A0" : ""}
+                </span>
+              ))}
+            </h2>
           </div>
-        </Reveal>
+          <p
+            className={`max-w-md text-[15.5px] leading-[1.6] text-[#4A4E63] ${
+              isHeaderInView ? "animate-axiom-rise" : "translate-y-3 opacity-0"
+            }`}
+            style={isHeaderInView ? { animationDelay: "360ms" } : undefined}
+          >
+            {PRICING_SECTION.subheadline}
+          </p>
+        </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <div ref={gridRef} className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3">
           {PRICING_SECTION.tiers.map((tier, index) => {
             const isSelected = selectedTierId === tier.id;
             const isHighlighted = tier.featured || isSelected;
@@ -84,10 +122,10 @@ export function ServicesSection() {
                 className="h-full"
               >
                 <article
-                  className={`flex h-full flex-col justify-between rounded-3xl border bg-white p-7 transition-all duration-200 sm:p-8 ${
+                  className={`flex h-full flex-col justify-between rounded-3xl border bg-white p-7 transition-all duration-200 hover:-translate-y-1 sm:p-8 ${
                     isHighlighted
-                      ? "border-[#5266EB] shadow-[0_24px_56px_-16px_rgba(82,102,235,0.16)]"
-                      : "border-[#E6E8F0] hover:border-[#C6D0FB] hover:shadow-[0_20px_50px_-14px_rgba(24,28,50,0.08)]"
+                      ? "border-[#347455] shadow-[6px_6px_0_0_#347455,0_24px_56px_-16px_rgba(52,116,85,0.18)]"
+                      : "border-[#E6E8F0] shadow-[6px_6px_0_0_#D1E7DC,0_20px_50px_-14px_rgba(24,28,50,0.08)] hover:border-[#347455]"
                   }`}
                 >
                   <div>
@@ -96,7 +134,7 @@ export function ServicesSection() {
                         {tier.name}
                       </h3>
                       {tier.badge && (
-                        <span className="rounded-full bg-[#EEF1FE] px-3 py-1 text-[11.5px] font-medium text-[#4357D8]">
+                        <span className="rounded-full bg-[#EDF7F2] px-3 py-1 text-[11.5px] font-medium text-[#285C43]">
                           {tier.badge}
                         </span>
                       )}
@@ -110,24 +148,41 @@ export function ServicesSection() {
                       <span className="text-[24px] font-medium tracking-[-0.02em] text-[#1E202B]">
                         {tier.priceLabel}
                       </span>
-                      <span className="font-mono text-[12px] text-[#4357D8]">
+                      <span className="font-mono text-[12px] text-[#285C43]">
                         {tier.timeline}
                       </span>
                     </div>
 
                     <p className="mt-5 text-[14.5px] leading-[1.6] text-[#4A4E63]">
-                      {tier.description}
+                      {isGridInView ? (
+                        <RoboticTypeText
+                          text={tier.description}
+                          speedMs={10}
+                          delayMs={160 + index * 90}
+                        />
+                      ) : (
+                        <span className="opacity-0">{tier.description}</span>
+                      )}
                     </p>
 
                     <ul className="mt-6 space-y-3">
-                      {tier.features.map((feature) => (
+                      {tier.features.map((feature, fIdx) => (
                         <li
                           key={feature}
-                          className="flex items-start gap-2.5 text-[14px] leading-snug text-[#1E202B]"
+                          style={
+                            isGridInView
+                              ? { animationDelay: `${200 + index * 90 + fIdx * 55}ms` }
+                              : undefined
+                          }
+                          className={`${
+                            isGridInView
+                              ? "animate-axiom-rise"
+                              : "translate-y-2 opacity-0"
+                          } flex items-start gap-2.5 text-[14px] leading-snug text-[#1E202B]`}
                         >
                           <span
                             aria-hidden="true"
-                            className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#EEF1FE] text-[#5266EB]"
+                            className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#EDF7F2] text-[#347455]"
                           >
                             <svg
                               width="11"
@@ -156,8 +211,8 @@ export function ServicesSection() {
                       onClick={() => handleSelectTier(tier.id, tier.name)}
                       className={`w-full cursor-pointer rounded-full px-5 py-3 text-[14px] font-medium transition-all ${
                         isHighlighted
-                          ? "bg-[#5266EB] text-white shadow-[0_6px_18px_rgba(82,102,235,0.3)] hover:bg-[#4357D8]"
-                          : "border border-[#E6E8F0] bg-white text-[#1E202B] hover:border-[#5266EB] hover:bg-[#F4F6FF] hover:text-[#5266EB]"
+                          ? "bg-[#347455] text-white shadow-[0_6px_18px_rgba(52,116,85,0.3)] hover:bg-[#285C43]"
+                          : "border border-[#E6E8F0] bg-white text-[#1E202B] hover:border-[#347455] hover:bg-[#F2FAF6] hover:text-[#347455]"
                       }`}
                     >
                       {tier.ctaLabel}
@@ -167,6 +222,9 @@ export function ServicesSection() {
               </Reveal>
             );
           })}
+        </div>
+        <div className="mt-10 flex justify-end font-mono text-[11px] uppercase tracking-[0.2em] text-[#5A5E73]">
+          <span>04 / 07</span>
         </div>
       </div>
     </section>

@@ -30,7 +30,7 @@ export interface PricingTier {
 
 export const SITE_CONFIG = {
   brandName: "Axiom Software Labs",
-  shortBrand: "AXIOM LABS",
+  shortBrand: "AXIOM SOFTWARE LABS",
   tagline:
     "Fast, mobile-first websites crafted for local businesses ready to earn instant trust online.",
   announcement: {

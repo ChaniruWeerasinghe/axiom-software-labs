@@ -100,12 +100,17 @@ export function Navbar({ variant = "hero" }: NavbarProps) {
     try {
       const scrollY = window.scrollY;
       const heroEl = document.getElementById("hero-section");
-      const rect = heroEl?.getBoundingClientRect();
-      const hasValidHero = Boolean(rect && rect.height > 120);
+      const servicesEl = document.getElementById("services");
+      const heroRect = heroEl?.getBoundingClientRect();
+      const servicesRect = servicesEl?.getBoundingClientRect();
+      const hasValidHero = Boolean(heroRect && heroRect.height > 120);
 
       let mode: "hero" | "hidden" | "sticky" = "hidden";
-      if (hasValidHero && rect) {
-        if (rect.bottom <= 64 && scrollY > 150) {
+      if (hasValidHero && heroRect) {
+        const passedHero =
+          heroRect.bottom <= 64 ||
+          (servicesRect ? servicesRect.top <= 64 : false);
+        if (passedHero && scrollY > 150) {
           mode = "sticky";
         } else if (scrollY <= 40) {
           mode = "hero";
@@ -241,7 +246,7 @@ export function Navbar({ variant = "hero" }: NavbarProps) {
           ? "translate-y-0 opacity-100"
           : "-translate-y-2 pointer-events-none opacity-0"
       }`
-    : `fixed inset-x-0 top-0 z-40 w-full border-b border-[#1E202B]/5 bg-white/40 backdrop-blur-xl ${
+    : `fixed inset-x-0 top-[40px] z-40 w-full border-b border-[#1E202B]/5 bg-white/40 backdrop-blur-xl ${
         isVisible
           ? "translate-y-0 opacity-100 transition-all duration-250 ease-out"
           : "-translate-y-3 pointer-events-none opacity-0 transition-none"
@@ -259,11 +264,12 @@ export function Navbar({ variant = "hero" }: NavbarProps) {
         <a
           href="#"
           tabIndex={isVisible ? 0 : -1}
-          className={`inline-flex items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-4 ${
+          className={`${isHeroVariant ? "animate-axiom-from-left" : ""} inline-flex items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-4 ${
             isHeroVariant
               ? "text-white focus-visible:outline-white"
-              : "text-[#1E202B] focus-visible:outline-[#5266EB]"
+              : "text-[#1E202B] focus-visible:outline-[#347455]"
           }`}
+          style={isHeroVariant ? { animationDelay: "140ms" } : undefined}
         >
           <AxiomLogoMark
             className={isHeroVariant ? "text-white" : "text-[#1E202B]"}
@@ -278,7 +284,11 @@ export function Navbar({ variant = "hero" }: NavbarProps) {
         </a>
 
         {/* Desktop Links */}
-        <div ref={desktopNavRef} className="hidden items-center gap-1 lg:flex">
+        <div
+          ref={desktopNavRef}
+          className={`${isHeroVariant ? "animate-axiom-from-top" : ""} hidden items-center gap-1 lg:flex`}
+          style={isHeroVariant ? { animationDelay: "220ms" } : undefined}
+        >
           {NAV_GROUPS.map((group) => (
             <NavDropdown
               key={group.label}
@@ -317,7 +327,7 @@ export function Navbar({ variant = "hero" }: NavbarProps) {
             className={`rounded-full px-3.5 py-2 text-[14px] font-normal transition-colors ${
               isHeroVariant
                 ? "text-white/90 hover:bg-white/10 hover:text-white"
-                : "text-[#1E202B] hover:bg-[#F4F6FF] hover:text-[#5266EB]"
+                : "text-[#1E202B] hover:bg-[#F2FAF6] hover:text-[#347455]"
             }`}
           >
             Pricing
@@ -325,7 +335,10 @@ export function Navbar({ variant = "hero" }: NavbarProps) {
         </div>
 
         {/* Desktop Right Actions */}
-        <div className="hidden items-center gap-4 lg:flex">
+        <div
+          className={`${isHeroVariant ? "animate-axiom-from-right" : ""} hidden items-center gap-4 lg:flex`}
+          style={isHeroVariant ? { animationDelay: "280ms" } : undefined}
+        >
           <a
             href="#contact"
             tabIndex={isVisible ? 0 : -1}
@@ -333,7 +346,7 @@ export function Navbar({ variant = "hero" }: NavbarProps) {
             className={`px-2 py-2 text-[14px] font-normal transition-colors ${
               isHeroVariant
                 ? "text-white/90 hover:text-white"
-                : "text-[#1E202B] hover:text-[#5266EB]"
+                : "text-[#1E202B] hover:text-[#347455]"
             }`}
           >
             Contact
@@ -342,10 +355,10 @@ export function Navbar({ variant = "hero" }: NavbarProps) {
             href="#hero-email"
             tabIndex={isVisible ? 0 : -1}
             onClick={handleStartProjectClick}
-            className={`inline-flex items-center justify-center rounded-full bg-[#5266EB] px-5 py-2.5 text-[14px] font-medium text-white shadow-[0_4px_14px_rgba(82,102,235,0.35)] transition-all hover:bg-[#4357D8] focus-visible:outline-2 focus-visible:outline-offset-2 ${
+            className={`inline-flex items-center justify-center rounded-full bg-[#347455] px-5 py-2.5 text-[14px] font-medium text-white shadow-[0_4px_14px_rgba(52,116,85,0.35)] transition-all hover:bg-[#285C43] focus-visible:outline-2 focus-visible:outline-offset-2 ${
               isHeroVariant
                 ? "focus-visible:outline-white"
-                : "focus-visible:outline-[#5266EB]"
+                : "focus-visible:outline-[#347455]"
             }`}
           >
             Start a project
@@ -362,7 +375,7 @@ export function Navbar({ variant = "hero" }: NavbarProps) {
           className={`inline-flex h-10 w-10 items-center justify-center rounded-full border transition-colors lg:hidden ${
             isHeroVariant
               ? "border-white/25 bg-white/15 text-white backdrop-blur-md hover:bg-white/25"
-              : "border-[#E6E8F0] bg-white text-[#1E202B] hover:bg-[#F4F6FF]"
+              : "border-[#E6E8F0] bg-white text-[#1E202B] hover:bg-[#F2FAF6]"
           }`}
         >
           {mobileOpen ? (
@@ -389,7 +402,7 @@ export function Navbar({ variant = "hero" }: NavbarProps) {
 
       {/* Mobile Drawer */}
       {mobileOpen && isVisible && (
-        <div className="mx-4 mb-3 mt-1 rounded-2xl border border-[#E6E8F0] bg-white p-4 shadow-[0_24px_48px_-12px_rgba(24,28,50,0.22)] lg:hidden">
+        <div className="absolute inset-x-4 top-full z-40 mt-1 max-h-[calc(100vh-110px)] overflow-y-auto rounded-2xl border border-[#E6E8F0] bg-white p-4 shadow-[0_24px_48px_-12px_rgba(24,28,50,0.22)] lg:hidden">
           <div className="flex flex-col divide-y divide-[#ECEEF4]">
             {NAV_GROUPS.map((group) => {
               const isExpanded = expandedMobileGroup === group.label;
@@ -431,7 +444,7 @@ export function Navbar({ variant = "hero" }: NavbarProps) {
                           onClick={(e) =>
                             handleSectionLink(e, item.href, item.label)
                           }
-                          className="rounded-xl px-3 py-2 text-[13.5px] text-[#3E4255] transition-colors hover:bg-[#F4F6FF] hover:text-[#5266EB]"
+                          className="rounded-xl px-3 py-2 text-[13.5px] text-[#3E4255] transition-colors hover:bg-[#F2FAF6] hover:text-[#347455]"
                         >
                           <div className="font-medium text-[#1E202B]">
                             {item.label}
@@ -457,7 +470,7 @@ export function Navbar({ variant = "hero" }: NavbarProps) {
               <a
                 href="#contact"
                 onClick={(e) => handleSectionLink(e, "#contact", "Contact")}
-                className="py-2 text-[15px] font-medium text-[#5266EB]"
+                className="py-2 text-[15px] font-medium text-[#347455]"
               >
                 Contact
               </a>
@@ -467,7 +480,7 @@ export function Navbar({ variant = "hero" }: NavbarProps) {
             <a
               href="#hero-email"
               onClick={handleStartProjectClick}
-              className="flex w-full items-center justify-center rounded-full bg-[#5266EB] px-5 py-3 text-[14px] font-medium text-white transition-colors hover:bg-[#4357D8]"
+              className="flex w-full items-center justify-center rounded-full bg-[#347455] px-5 py-3 text-[14px] font-medium text-white transition-colors hover:bg-[#285C43]"
             >
               Start a project
             </a>

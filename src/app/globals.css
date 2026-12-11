@@ -4,8 +4,8 @@
 :root {
   --background: #ffffff;
   --foreground: #1e202b;
-  --accent: #5266eb;
-  --accent-hover: #4357d8;
+  --accent: #347455;
+  --accent-hover: #285C43;
   --border-subtle: #e6e8f0;
 }
 
@@ -21,6 +21,20 @@ html {
   color-scheme: light;
   scrollbar-width: none;
   -ms-overflow-style: none;
+  cursor: url("/cursors/cursor-valley-gold.svg") 7 3, auto;
+}
+
+a,
+button,
+[role="button"],
+[role="tab"],
+[role="menuitem"] {
+  cursor: url("/cursors/cursor-valley-gold.svg") 7 3, pointer;
+}
+
+input,
+textarea {
+  cursor: text;
 }
 
 html::-webkit-scrollbar,
@@ -82,20 +96,110 @@ body {
   }
 }
 
+@keyframes axiom-word-up {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 115%, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes axiom-blur-settle {
+  0% {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translate3d(0, 12px, 0);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes axiom-from-left {
+  0% {
+    opacity: 0;
+    transform: translate3d(-26px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes axiom-from-right {
+  0% {
+    opacity: 0;
+    transform: translate3d(26px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes axiom-from-top {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -12px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes axiom-backdrop-settle {
+  0% {
+    transform: scale(1.07);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-axiom-word-up {
+  animation: axiom-word-up 1150ms cubic-bezier(0.19, 1, 0.22, 1) both;
+}
+
+.animate-axiom-blur-settle {
+  animation: axiom-blur-settle 1200ms cubic-bezier(0.19, 1, 0.22, 1) both;
+}
+
+.animate-axiom-from-left {
+  animation: axiom-from-left 1150ms cubic-bezier(0.19, 1, 0.22, 1) both;
+}
+
+.animate-axiom-from-right {
+  animation: axiom-from-right 1150ms cubic-bezier(0.19, 1, 0.22, 1) both;
+}
+
+.animate-axiom-from-top {
+  animation: axiom-from-top 1050ms cubic-bezier(0.19, 1, 0.22, 1) both;
+}
+
+.animate-axiom-backdrop-settle {
+  animation: axiom-backdrop-settle 2200ms cubic-bezier(0.19, 1, 0.22, 1) both;
+}
+
 .animate-axiom-headline {
-  animation: axiom-headline-settle 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: axiom-headline-settle 1050ms cubic-bezier(0.19, 1, 0.22, 1) both;
 }
 
 .animate-axiom-rise {
-  animation: axiom-rise 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: axiom-rise 1150ms cubic-bezier(0.19, 1, 0.22, 1) both;
 }
 
 .animate-axiom-shimmer {
   background-image: linear-gradient(
     90deg,
-    #f4f6ff 0%,
-    #e5eafe 50%,
-    #f4f6ff 100%
+    #F2FAF6 0%,
+    #DDF1E7 50%,
+    #F2FAF6 100%
   );
   background-size: 200% 100%;
   animation: axiom-shimmer 1.6s ease-in-out infinite;
@@ -120,12 +224,35 @@ body {
   animation: axiom-float 6s ease-in-out infinite;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .animate-axiom-headline,
-  .animate-axiom-rise,
-  .animate-axiom-shimmer,
-  .animate-axiom-sweep,
-  .animate-axiom-float {
-    animation: none !important;
+
+@keyframes axiom-marquee-rtl {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-axiom-marquee-rtl {
+  animation: axiom-marquee-rtl 34s linear infinite;
+  will-change: transform;
+}
+
+
+@keyframes axiom-santa-fly {
+  0% {
+    transform: translate3d(-260px, 0, 0) rotate(14deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(calc(100vw + 260px), 0, 0) rotate(14deg);
+    opacity: 0;
   }
 }

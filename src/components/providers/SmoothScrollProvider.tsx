@@ -4,6 +4,7 @@ import React, {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useRef,
   useSyncExternalStore,
 } from "react";
@@ -44,7 +45,7 @@ function getReducedMotionServerSnapshot(): boolean {
 }
 
 /**
- * Displays a hairline cobalt top scroll-progress bar plus an initial load sweep
+ * Displays a hairline botanical green top scroll-progress bar plus an initial load sweep
  * to replace browser scrollbars with clean spatial feedback.
  */
 function ScrollProgressHairline() {
@@ -67,7 +68,7 @@ function ScrollProgressHairline() {
       {/* Initial non-blocking load sweep */}
       <div
         aria-hidden="true"
-        className="animate-axiom-sweep pointer-events-none fixed inset-x-0 top-0 z-50 h-[2px] bg-[#5266EB]"
+        className="animate-axiom-sweep pointer-events-none fixed inset-x-0 top-0 z-50 h-[2px] bg-[#347455]"
       />
       {/* Live Lenis scroll progress hairline */}
       <div
@@ -76,7 +77,7 @@ function ScrollProgressHairline() {
       >
         <div
           ref={progressBarRef}
-          className="h-full w-full origin-left bg-[#5266EB] opacity-0 transition-opacity duration-200"
+          className="h-full w-full origin-left bg-[#347455] opacity-0 transition-opacity duration-200"
           style={{ transform: "scaleX(0)" }}
         />
       </div>

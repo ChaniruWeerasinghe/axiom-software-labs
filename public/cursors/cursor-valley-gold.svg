@@ -1,0 +1,36 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="vg-forest" x1="6" y1="2" x2="21" y2="17" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4A7359" />
+      <stop offset="100%" stop-color="#73A182" />
+    </linearGradient>
+    <linearGradient id="vg-slate" x1="6" y1="8" x2="20" y2="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7D93BD" />
+      <stop offset="100%" stop-color="#53648A" />
+    </linearGradient>
+    <linearGradient id="vg-gold" x1="6" y1="14" x2="14" y2="23" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAD9B2" />
+      <stop offset="100%" stop-color="#E2A670" />
+    </linearGradient>
+  </defs>
+  <path
+    d="M6.5 4.2C6.5 2.5 8.6 1.7 9.8 2.9L21.8 14.9C22.9 16.0 22.1 17.9 20.5 17.9C19.2 17.9 18.2 18.9 18.2 20.2C18.2 21.7 16.4 22.5 15.2 21.6C14.1 20.8 12.6 21.2 12.1 22.4C11.4 24.0 9.1 24.2 7.8 22.9C7.0 22.1 6.5 21.0 6.5 19.8V4.2Z"
+    fill="url(#vg-gold)"
+    stroke="#FFFFFF"
+    stroke-width="0.9"
+  />
+  <path
+    d="M6.5 4.2C6.5 2.5 8.6 1.7 9.8 2.9L21.8 14.9C22.9 16.0 22.1 17.9 20.5 17.9C19.2 17.9 18.2 18.9 18.2 20.2C18.2 21.7 16.4 22.5 15.2 21.6C14.3 20.9 13.1 21.1 12.4 21.8C11.4 19.9 10.1 17.6 8.3 17.2C7.2 17.0 6.5 16.0 6.5 14.8V4.2Z"
+    fill="url(#vg-slate)"
+  />
+  <path
+    d="M6.5 4.2C6.5 2.5 8.6 1.7 9.8 2.9L21.8 14.9C22.9 16.0 22.1 17.9 20.5 17.9C19.4 17.9 18.4 17.2 16.8 15.6C14.4 13.2 10.7 10.0 8.3 9.8C7.1 9.7 6.5 10.4 6.5 11.5V4.2Z"
+    fill="url(#vg-forest)"
+  />
+  <ellipse cx="23.2" cy="20.8" rx="2.2" ry="1.7" transform="rotate(35 23.2 20.8)" fill="url(#vg-forest)" stroke="#FFFFFF" stroke-width="0.6" />
+  <ellipse cx="27.4" cy="21.6" rx="1.35" ry="1.05" transform="rotate(35 27.4 21.6)" fill="url(#vg-forest)" />
+  <ellipse cx="18.8" cy="26.1" rx="2.0" ry="1.55" transform="rotate(35 18.8 26.1)" fill="url(#vg-slate)" stroke="#FFFFFF" stroke-width="0.6" />
+  <ellipse cx="23.6" cy="25.6" rx="1.25" ry="0.95" transform="rotate(35 23.6 25.6)" fill="url(#vg-slate)" />
+  <ellipse cx="13.2" cy="25.0" rx="1.75" ry="1.35" transform="rotate(35 13.2 25.0)" fill="url(#vg-gold)" stroke="#FFFFFF" stroke-width="0.6" />
+  <ellipse cx="11.0" cy="28.3" rx="1.05" ry="0.82" transform="rotate(35 11.0 28.3)" fill="url(#vg-gold)" />
+</svg>

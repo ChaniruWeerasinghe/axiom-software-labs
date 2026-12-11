@@ -70,5 +70,6 @@ npm run build
 
 - Read [docs/COFOUNDER_PLAYBOOK.md](docs/COFOUNDER_PLAYBOOK.md) before starting work with your AI coding agent.
 - Read [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) for non-negotiable UI, color, dropdown, and validation standards.
+- Read [docs/MOTION_AND_TRANSITIONS.md](docs/MOTION_AND_TRANSITIONS.md) for scroll parallax, per-element replayable animations, grid dissolve, and cursor rules.
 - Read [docs/ROADMAP.md](docs/ROADMAP.md) to see what is completed and what task comes next.
 - Read [docs/BUSINESS_CONTEXT.md](docs/BUSINESS_CONTEXT.md) for client pitch context and NDA-safe demo work guidelines.

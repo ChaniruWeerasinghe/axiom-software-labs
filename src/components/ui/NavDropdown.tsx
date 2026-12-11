@@ -44,8 +44,8 @@ export function NavDropdown({
         ? "bg-white/15 text-white focus-visible:outline-white"
         : "text-white/90 hover:bg-white/10 hover:text-white focus-visible:outline-white"
       : isOpen
-        ? "bg-[#F4F6FF] text-[#5266EB] focus-visible:outline-[#5266EB]"
-        : "text-[#1E202B] hover:bg-[#F4F6FF] hover:text-[#5266EB] focus-visible:outline-[#5266EB]";
+        ? "bg-[#F2FAF6] text-[#347455] focus-visible:outline-[#347455]"
+        : "text-[#1E202B] hover:bg-[#F2FAF6] hover:text-[#347455] focus-visible:outline-[#347455]";
 
   return (
     <div
@@ -104,14 +104,14 @@ export function NavDropdown({
                       onSelectItem(item);
                     }
                   }}
-                  className="group rounded-xl px-3.5 py-2.5 transition-colors hover:bg-[#F4F6FF]"
+                  className="group rounded-xl px-3.5 py-2.5 transition-colors hover:bg-[#F2FAF6]"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[13.5px] font-medium text-[#1E202B] group-hover:text-[#5266EB]">
+                    <span className="text-[13.5px] font-medium text-[#1E202B] group-hover:text-[#347455]">
                       {item.label}
                     </span>
                     {item.badge && (
-                      <span className="rounded-full bg-[#EEF1FE] px-2 py-0.5 text-[11px] font-medium text-[#4357D8]">
+                      <span className="rounded-full bg-[#EDF7F2] px-2 py-0.5 text-[11px] font-medium text-[#285C43]">
                         {item.badge}
                       </span>
                     )}

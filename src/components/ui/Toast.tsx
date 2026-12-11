@@ -40,9 +40,9 @@ const VARIANT_STYLES: Record<
     badgeText: "text-[#15803D]",
   },
   info: {
-    accent: "bg-[#5266EB]",
-    badgeBg: "bg-[#EEF1FE]",
-    badgeText: "text-[#4357D8]",
+    accent: "bg-[#347455]",
+    badgeBg: "bg-[#EDF7F2]",
+    badgeText: "text-[#285C43]",
   },
   warning: {
     accent: "bg-[#D97706]",
@@ -126,7 +126,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-5 right-5 z-50 w-[calc(100vw-2.5rem)] max-w-sm rounded-2xl border border-[#E6E8F0] bg-white p-4 shadow-[0_20px_50px_-12px_rgba(24,28,50,0.18)] transition-all duration-200"
+          className="fixed bottom-5 right-5 z-[60] w-[calc(100vw-2.5rem)] max-w-sm rounded-2xl border border-[#E6E8F0] bg-white p-4 shadow-[0_20px_50px_-12px_rgba(24,28,50,0.18)] transition-all duration-200"
         >
           <div className="flex items-start gap-3">
             <span
