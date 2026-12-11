@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import React, { useEffect, useRef, useState } from "react";
 import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
 import { Reveal } from "@/components/ui/Reveal";
@@ -82,8 +83,120 @@ function ServiceIcon({ id }: { id: string }) {
 }
 
 /**
- * Light-mode Services & Flexible Starter Pricing section with scroll-aligned
- * Reveal choreography and Lenis smooth transitions.
+ * Compact live visual micro-preview inside each service card so sections
+ * showcase visual craft rather than static text alone.
+ */
+function ServiceVisualPreview({ id }: { id: string }) {
+  switch (id) {
+    case "new-website":
+      return (
+        <div className="mt-5 flex items-center justify-between gap-2 rounded-2xl border border-[#ECEEF4] bg-white px-4 py-3">
+          <div className="flex items-center gap-2.5">
+            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#FEF2F2] text-[#DC2626]">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path
+                  d="M8 1.8C5.4 1.8 3.3 3.8 3.3 6.4C3.3 9.7 8 14.2 8 14.2C8 14.2 12.7 9.7 12.7 6.4C12.7 3.8 10.6 1.8 8 1.8Z"
+                  stroke="currentColor"
+                  strokeWidth="1.4"
+                />
+                <circle cx="8" cy="6.4" r="1.5" fill="currentColor" />
+              </svg>
+            </span>
+            <span className="text-[12px] font-medium text-[#5A5E73]">
+              Maps Pin Only
+            </span>
+          </div>
+
+          <div className="flex flex-1 items-center px-2">
+            <div className="h-[2px] w-full rounded-full bg-[#EEF1FE]">
+              <div className="h-full w-3/4 rounded-full bg-[#5266EB] transition-all duration-500 group-hover:w-full" />
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2 rounded-full bg-[#EEF1FE] px-3 py-1">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#16A34A]" />
+            <span className="font-mono text-[11px] font-medium text-[#4357D8]">
+              Live Storefront
+            </span>
+          </div>
+        </div>
+      );
+
+    case "modern-redesign":
+      return (
+        <div className="mt-5 flex items-center justify-between gap-3 rounded-2xl border border-[#ECEEF4] bg-white px-4 py-3">
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-9 w-7 flex-col justify-between rounded-md border border-[#E6E8F0] bg-white p-1">
+              <span className="h-1.5 w-full rounded-sm bg-[#E6E8F0]" />
+              <div className="grid grid-cols-2 gap-0.5">
+                <span className="h-2.5 rounded-xs bg-[#EEF1FE]" />
+                <span className="h-2.5 rounded-xs bg-[#5266EB]/30" />
+              </div>
+              <span className="h-1 w-3/4 rounded-sm bg-[#5266EB]" />
+            </div>
+            <div>
+              <p className="text-[12px] font-medium text-[#1E202B]">
+                Thumb-Friendly Grid
+              </p>
+              <p className="text-[11px] text-[#5A5E73]">
+                Zero pinch-to-zoom on mobile
+              </p>
+            </div>
+          </div>
+          <span className="rounded-full bg-[#EEF1FE] px-2.5 py-1 font-mono text-[11px] font-medium text-[#4357D8]">
+            60fps UX
+          </span>
+        </div>
+      );
+
+    case "site-recovery":
+      return (
+        <div className="mt-5 flex items-center justify-between gap-3 rounded-2xl border border-[#ECEEF4] bg-white px-4 py-3">
+          <div className="flex items-center gap-2.5">
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#16A34A] opacity-60" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#16A34A]" />
+            </span>
+            <span className="text-[12px] font-medium text-[#1E202B]">
+              HTTPS &amp; Edge Active
+            </span>
+          </div>
+          <div className="flex items-end gap-1" aria-hidden="true">
+            <span className="h-2 w-1 rounded-full bg-[#C6D0FB]" />
+            <span className="h-3 w-1 rounded-full bg-[#8FA0F6]" />
+            <span className="h-4 w-1 rounded-full bg-[#5266EB]" />
+            <span className="h-3.5 w-1 rounded-full bg-[#5266EB]" />
+            <span className="h-4 w-1 rounded-full bg-[#4357D8]" />
+          </div>
+          <span className="font-mono text-[11px] font-medium text-[#15803D]">
+            99.99% Uptime
+          </span>
+        </div>
+      );
+
+    default:
+      return (
+        <div className="mt-5 flex items-center justify-between gap-2 rounded-2xl border border-[#ECEEF4] bg-white px-4 py-3">
+          <div className="flex items-center gap-2">
+            <span className="rounded-md bg-[#EEF1FE] px-2 py-1 font-mono text-[11px] font-medium text-[#4357D8]">
+              Menu &amp; Booking
+            </span>
+            <span className="text-[12px] text-[#5A5E73]">&rarr;</span>
+            <span className="rounded-md border border-[#E6E8F0] bg-white px-2 py-1 font-mono text-[11px] font-medium text-[#1E202B]">
+              Instant Confirm
+            </span>
+          </div>
+          <span className="font-mono text-[11px] font-medium text-[#5266EB]">
+            Next.js
+          </span>
+        </div>
+      );
+  }
+}
+
+/**
+ * Light-mode Services & Flexible Starter Pricing section featuring bespoke studio
+ * 3D artwork, live interactive mini-previews, and scroll-aligned Reveal choreography.
  */
 export function ServicesSection() {
   const [selectedTierId, setSelectedTierId] = useState<string>("modern-redesign");
@@ -164,28 +277,95 @@ export function ServicesSection() {
 
   return (
     <div className="w-full bg-white text-[#1E202B]">
-      {/* Services & Problem-Solution Grid */}
+      {/* Services Split Showcase + 2x2 Visual Solution Grid */}
       <section
         id="services"
         aria-labelledby="services-heading"
         className="mx-auto max-w-[1260px] px-5 py-20 sm:px-8 sm:py-24 lg:py-28"
       >
-        <Reveal direction="up" distancePx={20} className="max-w-2xl">
-          <span className="inline-flex items-center rounded-full bg-[#EEF1FE] px-3.5 py-1 text-[12px] font-medium tracking-[0.04em] text-[#4357D8]">
-            {SERVICES_SECTION.eyebrow}
-          </span>
-          <h2
-            id="services-heading"
-            className="mt-5 text-[2rem] font-normal leading-[1.12] tracking-[-0.028em] text-[#1E202B] sm:text-[2.65rem]"
-          >
-            {SERVICES_SECTION.headline}
-          </h2>
-          <p className="mt-4 text-[16px] leading-[1.6] text-[#4A4E63] sm:text-[17px]">
-            {SERVICES_SECTION.subheadline}
-          </p>
-        </Reveal>
+        {/* Split Editorial Header + Studio Artwork */}
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <Reveal direction="up" distancePx={20} className="lg:col-span-6">
+            <span className="inline-flex items-center rounded-full bg-[#EEF1FE] px-3.5 py-1 text-[12px] font-medium tracking-[0.04em] text-[#4357D8]">
+              {SERVICES_SECTION.eyebrow}
+            </span>
+            <h2
+              id="services-heading"
+              className="mt-5 text-[2rem] font-normal leading-[1.12] tracking-[-0.028em] text-[#1E202B] sm:text-[2.75rem]"
+            >
+              {SERVICES_SECTION.headline}
+            </h2>
+            <p className="mt-4 max-w-xl text-[16px] leading-[1.65] text-[#4A4E63] sm:text-[17px]">
+              {SERVICES_SECTION.subheadline}
+            </p>
 
-        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
+            {/* Quick credibility metrics */}
+            <div className="mt-8 grid max-w-lg grid-cols-3 gap-4 border-t border-[#ECEEF4] pt-6">
+              <div>
+                <p className="font-mono text-[20px] font-medium text-[#1E202B] sm:text-[22px]">
+                  &lt; 1s
+                </p>
+                <p className="mt-0.5 text-[12.5px] text-[#5A5E73]">
+                  Mobile page load
+                </p>
+              </div>
+              <div>
+                <p className="font-mono text-[20px] font-medium text-[#5266EB] sm:text-[22px]">
+                  5–7d
+                </p>
+                <p className="mt-0.5 text-[12.5px] text-[#5A5E73]">
+                  Starter launch
+                </p>
+              </div>
+              <div>
+                <p className="font-mono text-[20px] font-medium text-[#1E202B] sm:text-[22px]">
+                  100%
+                </p>
+                <p className="mt-0.5 text-[12.5px] text-[#5A5E73]">
+                  Responsive craft
+                </p>
+              </div>
+            </div>
+          </Reveal>
+
+          {/* Studio 3D Device Showcase */}
+          <Reveal
+            direction="left"
+            distancePx={24}
+            delayMs={100}
+            className="lg:col-span-6"
+          >
+            <div className="relative mx-auto flex max-w-[460px] items-center justify-center rounded-3xl border border-[#ECEEF4] bg-white p-6 shadow-[0_24px_60px_-20px_rgba(24,28,50,0.08)] sm:p-8">
+              <div className="animate-axiom-float relative aspect-square w-full max-w-[360px]">
+                <Image
+                  src="/images/artwork-devices.jpg"
+                  alt="Minimalist silver laptop and smartphone displaying clean modern web interfaces"
+                  fill
+                  sizes="(max-width: 768px) 85vw, 360px"
+                  className="object-contain mix-blend-multiply"
+                />
+              </div>
+
+              {/* Floating UI status pill - top left */}
+              <div className="absolute left-4 top-5 flex items-center gap-2 rounded-full border border-[#E6E8F0] bg-white/95 px-3.5 py-1.5 shadow-[0_12px_28px_-8px_rgba(24,28,50,0.12)] backdrop-blur-sm sm:left-6 sm:top-6">
+                <span className="h-2 w-2 rounded-full bg-[#16A34A]" />
+                <span className="text-[12px] font-medium text-[#1E202B]">
+                  Mobile-First Ready
+                </span>
+              </div>
+
+              {/* Floating SEO pill - bottom right */}
+              <div className="absolute bottom-5 right-4 flex items-center gap-2 rounded-full border border-[#E6E8F0] bg-white/95 px-3.5 py-1.5 shadow-[0_12px_28px_-8px_rgba(24,28,50,0.12)] backdrop-blur-sm sm:bottom-6 sm:right-6">
+                <span className="font-mono text-[11.5px] font-medium text-[#5266EB]">
+                  SEO &amp; Speed Tuned
+                </span>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+
+        {/* 2x2 Interactive Problem-Solution Cards */}
+        <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2">
           {SERVICES_SECTION.items.map((service, index) => (
             <Reveal
               key={service.id}
@@ -195,7 +375,6 @@ export function ServicesSection() {
               className="h-full"
             >
               <article className="group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-[#E6E8F0] bg-white p-7 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C6D0FB] hover:shadow-[0_20px_50px_-14px_rgba(24,28,50,0.09)] sm:p-8">
-                {/* Subtle cobalt architectural hairline accent on hover */}
                 <span
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-8 top-0 h-[2px] origin-left scale-x-0 rounded-full bg-[#5266EB] transition-transform duration-300 ease-out group-hover:scale-x-100"
@@ -220,7 +399,10 @@ export function ServicesSection() {
                     {service.title}
                   </h3>
 
-                  <div className="mt-4 space-y-3 border-t border-[#ECEEF4] pt-4 text-[14.5px] leading-[1.6]">
+                  {/* Live interactive mini visual preview */}
+                  <ServiceVisualPreview id={service.id} />
+
+                  <div className="mt-5 space-y-3 border-t border-[#ECEEF4] pt-4 text-[14.5px] leading-[1.6]">
                     <p className="text-[#5A5E73]">
                       <span className="font-medium text-[#1E202B]">
                         The gap:{" "}
@@ -260,31 +442,47 @@ export function ServicesSection() {
         </div>
       </section>
 
-      {/* Flexible Starter Pricing */}
+      {/* Flexible Starter Pricing with Sculptural Artwork */}
       <section
         id="pricing"
         aria-labelledby="pricing-heading"
         className="border-t border-[#ECEEF4] bg-white"
       >
         <div className="mx-auto max-w-[1260px] px-5 py-20 sm:px-8 sm:py-24 lg:py-28">
-          <Reveal direction="up" distancePx={20}>
-            <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-              <div className="max-w-2xl">
-                <span className="inline-flex items-center rounded-full bg-[#EEF1FE] px-3.5 py-1 text-[12px] font-medium tracking-[0.04em] text-[#4357D8]">
-                  {PRICING_SECTION.eyebrow}
-                </span>
-                <h2
-                  id="pricing-heading"
-                  className="mt-5 text-[2rem] font-normal leading-[1.12] tracking-[-0.028em] text-[#1E202B] sm:text-[2.65rem]"
-                >
-                  {PRICING_SECTION.headline}
-                </h2>
-              </div>
-              <p className="max-w-md text-[15.5px] leading-[1.6] text-[#4A4E63]">
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+            <Reveal direction="up" distancePx={20} className="lg:col-span-8">
+              <span className="inline-flex items-center rounded-full bg-[#EEF1FE] px-3.5 py-1 text-[12px] font-medium tracking-[0.04em] text-[#4357D8]">
+                {PRICING_SECTION.eyebrow}
+              </span>
+              <h2
+                id="pricing-heading"
+                className="mt-5 text-[2rem] font-normal leading-[1.12] tracking-[-0.028em] text-[#1E202B] sm:text-[2.65rem]"
+              >
+                {PRICING_SECTION.headline}
+              </h2>
+              <p className="mt-4 max-w-xl text-[15.5px] leading-[1.6] text-[#4A4E63]">
                 {PRICING_SECTION.subheadline}
               </p>
-            </div>
-          </Reveal>
+            </Reveal>
+
+            {/* Sculptural 3D Prism Artwork Accent */}
+            <Reveal
+              direction="left"
+              distancePx={20}
+              delayMs={90}
+              className="flex justify-start lg:col-span-4 lg:justify-end"
+            >
+              <div className="animate-axiom-float relative h-44 w-44 sm:h-52 sm:w-52">
+                <Image
+                  src="/images/artwork-prism.jpg"
+                  alt="Abstract frosted glass layers, silver sphere, and cobalt prism representing software precision"
+                  fill
+                  sizes="208px"
+                  className="object-contain mix-blend-multiply"
+                />
+              </div>
+            </Reveal>
+          </div>
 
           <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3">
             {PRICING_SECTION.tiers.map((tier, index) => {
