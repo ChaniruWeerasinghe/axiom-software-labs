@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { NavDropdown } from "@/components/ui/NavDropdown";
 import { useToast } from "@/components/ui/Toast";
 import { NAV_GROUPS, SITE_CONFIG } from "@/config/site";
@@ -33,20 +33,78 @@ function AxiomLogoMark() {
  */
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [expandedMobileGroup, setExpandedMobileGroup] = useState<string | null>(
     null
   );
+  const desktopNavRef = useRef<HTMLDivElement>(null);
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const { showToast } = useToast();
+
+  const clearCloseTimer = useCallback(() => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+  }, []);
+
+  const openDropdown = useCallback(
+    (label: string) => {
+      clearCloseTimer();
+      setActiveDropdown(label);
+    },
+    [clearCloseTimer]
+  );
+
+  const closeDropdown = useCallback(() => {
+    clearCloseTimer();
+    setActiveDropdown(null);
+  }, [clearCloseTimer]);
+
+  const scheduleCloseDropdown = useCallback(() => {
+    clearCloseTimer();
+    closeTimerRef.current = setTimeout(() => {
+      setActiveDropdown(null);
+      closeTimerRef.current = null;
+    }, 90);
+  }, [clearCloseTimer]);
 
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth >= 1024) {
         setMobileOpen(false);
+      } else {
+        closeDropdown();
       }
     };
+    const handleOutsideClick = (event: MouseEvent) => {
+      try {
+        if (
+          desktopNavRef.current &&
+          !desktopNavRef.current.contains(event.target as Node)
+        ) {
+          closeDropdown();
+        }
+      } catch {
+        closeDropdown();
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        closeDropdown();
+      }
+    };
+
     window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
+    document.addEventListener("mousedown", handleOutsideClick);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("resize", handleResize);
+      document.removeEventListener("mousedown", handleOutsideClick);
+      document.removeEventListener("keydown", handleKeyDown);
+      clearCloseTimer();
+    };
+  }, [clearCloseTimer, closeDropdown]);
 
   const handleSectionLink = (
     e: React.MouseEvent<HTMLAnchorElement>,
@@ -90,12 +148,21 @@ export function Navbar() {
         </a>
 
         {/* Desktop Links */}
-        <div className="hidden items-center gap-1 lg:flex">
+        <div ref={desktopNavRef} className="hidden items-center gap-1 lg:flex">
           {NAV_GROUPS.map((group) => (
             <NavDropdown
               key={group.label}
               label={group.label}
               items={group.items}
+              isOpen={activeDropdown === group.label}
+              onOpen={() => openDropdown(group.label)}
+              onToggle={() =>
+                activeDropdown === group.label
+                  ? closeDropdown()
+                  : openDropdown(group.label)
+              }
+              onClose={closeDropdown}
+              onScheduleClose={scheduleCloseDropdown}
               onSelectItem={(item) => {
                 const target = document.querySelector(item.href);
                 if (!target) {
@@ -111,6 +178,7 @@ export function Navbar() {
           ))}
           <a
             href="#pricing"
+            onMouseEnter={closeDropdown}
             onClick={(e) => handleSectionLink(e, "#pricing", "Pricing")}
             className="rounded-full px-3.5 py-2 text-[14px] font-normal text-white/90 transition-colors hover:bg-white/10 hover:text-white"
           >
