@@ -104,9 +104,9 @@ export function ConceptAShowcase() {
 
       {/* Mercury-style Interactive Showcase Stage */}
       <Reveal direction="scale" distancePx={18} delayMs={110}>
-        <div className="relative mt-10 overflow-hidden rounded-[28px] border border-[#E6E8F0] bg-[#EEF1FE]/55 p-4 sm:p-8 lg:p-10">
+        <div className="mt-10">
           {/* Desktop Browser Frame */}
-          <div className="mx-auto max-w-4xl overflow-hidden rounded-2xl border border-[#E6E8F0] bg-white shadow-[0_24px_64px_-16px_rgba(24,28,50,0.14)]">
+          <div className="mx-auto max-w-4xl overflow-hidden rounded-2xl border border-[#E6E8F0] bg-white shadow-[0_24px_64px_-16px_rgba(24,28,50,0.12)]">
             {/* Minimal Browser Chrome */}
             <div className="flex items-center justify-between border-b border-[#ECEEF4] bg-white px-4 py-3">
               <div className="flex items-center gap-1.5" aria-hidden="true">
