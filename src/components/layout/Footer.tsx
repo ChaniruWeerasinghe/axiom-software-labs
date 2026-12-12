@@ -78,7 +78,7 @@ export function Footer() {
               mobile-first digital storefronts for local businesses.
             </p>
             <p className="mt-5 font-mono text-[12.5px] text-[#86EFAC]">
-              hello@axiomsoftwarelabs.com
+              hello@cstacks.app
             </p>
           </div>
 
@@ -144,7 +144,15 @@ export function Footer() {
         {/* Bottom Copyright Strip */}
         <div className="mt-8 flex flex-col items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-white/40 sm:flex-row">
           <span>
-            © {new Date().getFullYear()} {SITE_CONFIG.brandName}
+            © {new Date().getFullYear()} {SITE_CONFIG.brandName} · Part of{" "}
+            <a
+              href="https://cstacks.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-white/75 underline decoration-white/25 underline-offset-4 transition-colors hover:text-[#86EFAC]"
+            >
+              C-Stacks
+            </a>
           </span>
           <div className="flex items-center gap-5">
             <Link href="/privacy" className="transition-colors hover:text-[#86EFAC]">

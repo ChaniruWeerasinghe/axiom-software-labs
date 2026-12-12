@@ -1,5 +1,14 @@
 import type { DropdownOption } from "@/components/ui/NavDropdown";
 
+/**
+ * Single source of truth for the deployed site origin.
+ * Override via NEXT_PUBLIC_SITE_URL when hosting on a custom domain or subdomain
+ * (e.g. https://axiom.cstacks.app) so canonicals, sitemap, and robots stay synced.
+ */
+export const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
+  "https://axiomsoftwarelabs.cstacks.app";
+
 export interface NavGroup {
   label: string;
   items: DropdownOption[];

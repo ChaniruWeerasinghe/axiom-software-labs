@@ -3,9 +3,12 @@ import Link from "next/link";
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 
 export const metadata: Metadata = {
-  title: "Terms of Service | Axiom Software Labs",
+  title: "Terms of Service",
   description:
     "Comprehensive Terms of Service governing website builds, interactive previews, intellectual property, and client engagements with Axiom Software Labs.",
+  alternates: {
+    canonical: "/terms",
+  },
 };
 
 export default function TermsPage() {
@@ -34,7 +37,7 @@ export default function TermsPage() {
               1. Acceptance of Terms
             </h2>
             <p className="mt-2.5">
-              These Terms of Service (&ldquo;Terms&rdquo;) govern your access to and use of the website operated by Axiom Software Labs (&ldquo;Axiom&rdquo;, &ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;us&rdquo;) at axiomsoftwarelabs.com, as well as any concept previews, technical audits, or custom software and web development services we provide. By accessing this Site or submitting a project inquiry, you agree to be bound by these Terms. If you are entering into these Terms on behalf of a business or organization, you represent that you have authority to bind that entity.
+              These Terms of Service (&ldquo;Terms&rdquo;) govern your access to and use of the website operated by Axiom Software Labs (&ldquo;Axiom&rdquo;, &ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;us&rdquo;) at axiomsoftwarelabs.cstacks.app, as well as any concept previews, technical audits, or custom software and web development services we provide. By accessing this Site or submitting a project inquiry, you agree to be bound by these Terms. If you are entering into these Terms on behalf of a business or organization, you represent that you have authority to bind that entity.
             </p>
           </section>
 
@@ -151,7 +154,7 @@ export default function TermsPage() {
             <p className="mt-2.5">
               These Terms are governed by and construed in accordance with the laws of the Democratic Socialist Republic of Sri Lanka, without regard to conflict-of-law principles. Any disputes arising out of or relating to these Terms shall be resolved amicably in good faith first, and failing resolution, submitted to the competent courts of Colombo, Sri Lanka. For any questions regarding these Terms or an active engagement, please contact our co-founders directly at{" "}
               <span className="font-mono text-[#347455]">
-                hello@axiomsoftwarelabs.com
+                support@cstacks.app
               </span>
               .
             </p>

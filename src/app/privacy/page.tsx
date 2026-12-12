@@ -3,9 +3,12 @@ import Link from "next/link";
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Axiom Software Labs",
+  title: "Privacy Policy",
   description:
     "Comprehensive Privacy Policy detailing how Axiom Software Labs collects, processes, protects, and retains personal and project inquiry data.",
+  alternates: {
+    canonical: "/privacy",
+  },
 };
 
 export default function PrivacyPage() {
@@ -34,7 +37,7 @@ export default function PrivacyPage() {
               1. Introduction &amp; Scope
             </h2>
             <p className="mt-2.5">
-              Axiom Software Labs (&ldquo;Axiom&rdquo;, &ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;us&rdquo;) is a five-co-founder software engineering and digital product collective based in Colombo, Sri Lanka. We are committed to protecting the privacy, confidentiality, and security of the personal information entrusted to us by prospective clients, active partners, and visitors to our website at axiomsoftwarelabs.com (the &ldquo;Site&rdquo;).
+              Axiom Software Labs (&ldquo;Axiom&rdquo;, &ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;us&rdquo;) is a five-co-founder software engineering and digital product collective based in Colombo, Sri Lanka. We are committed to protecting the privacy, confidentiality, and security of the personal information entrusted to us by prospective clients, active partners, and visitors to our website at axiomsoftwarelabs.cstacks.app (the &ldquo;Site&rdquo;).
             </p>
             <p className="mt-3">
               This Privacy Policy explains what information we collect, how we use and safeguard it, the limited circumstances under which it may be processed by infrastructure providers, and the rights you hold regarding your personal data. By accessing or using our Site, submitting a project inquiry, or engaging our collective for software development services, you acknowledge the practices described in this document.
@@ -180,7 +183,7 @@ export default function PrivacyPage() {
             <p className="mt-2.5">
               We may update this Privacy Policy periodically to reflect improvements in our architecture, new service offerings, or changes in applicable regulations. The effective date at the top of this page indicates the latest revision. For any privacy-related questions, data export requests, or deletion requests, please contact our co-founders directly at{" "}
               <span className="font-mono text-[#347455]">
-                hello@axiomsoftwarelabs.com
+                support@cstacks.app
               </span>
               .
             </p>

@@ -126,7 +126,7 @@ export function ContactSection() {
     } catch {
       showToast({
         title: "Unable to send",
-        message: "Please try again or email hello@axiomsoftwarelabs.com.",
+        message: "Please try again or email hello@cstacks.app.",
         variant: "error",
       });
     }
@@ -398,7 +398,7 @@ export function ContactSection() {
                     Email
                   </p>
                   <p className="mt-1 font-medium text-white">
-                    hello@axiomsoftwarelabs.com
+                    hello@cstacks.app
                   </p>
                 </div>
                 <div>
